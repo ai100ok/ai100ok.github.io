@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html data-wide lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>힐링 스팟 파인더 · 여행 허브</title>
+<style>
+  :root {
+    --bg: #0F1724;
+    --surface: #182234;
+    --surface-2: #1F2B40;
+    --ink: #F5F1E8;
+    --muted: #A9B3C2;
+    --gold: #F2B33D;
+    --gold-soft: rgba(242, 179, 61, 0.14);
+    --line: rgba(245, 241, 232, 0.14);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 18px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* 상단 매거진 바 */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0 12px;
+    border-bottom: 1px solid var(--line);
+    gap: 10px;
+  }
+  .brand-mark {
+    font-family: 'Bodoni Moda', 'Hahmlet', serif;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .proto-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: var(--gold-soft);
+    white-space: nowrap;
+  }
+
+  /* CH.01 히어로 */
+  .hero {
+    padding: 28px 0 22px;
+  }
+  .ch-label {
+    font-family: 'Bodoni Moda', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    line-height: 1.28;
+    margin: 0 0 12px;
+    font-weight: 700;
+    word-break: keep-all;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .hero p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14.5px;
+    max-width: 640px;
+    word-break: keep-all;
+  }
+
+  /* 연결 채널 칩 */
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .ch-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .ch-chip:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .ch-chip span.tag {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  /* 검색 + 필터 */
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 22px;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--ink);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .search-box input::placeholder { color: #7C8799; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab.active {
+    background: var(--gold);
+    color: #0F1724;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* CH.02 큐레이션 그리드 */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 6px 0 14px;
+    gap: 12px;
+  }
+  .section-head h2 {
+    font-family: 'Hahmlet', serif;
+    font-size: 20px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .count-note {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(242, 179, 61, 0.45); }
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #1E2C42, #101927);
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .spot-no {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(15, 23, 36, 0.86);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Bodoni Moda', serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .spot-cat {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(15, 23, 36, 0.8);
+    color: var(--ink);
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  .card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 17.5px;
+    line-height: 1.38;
+    margin: 0 0 8px;
+    word-break: keep-all;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 14px;
+    flex: 1;
+    word-break: keep-all;
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-ghost {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: #0F1724;
+    border: 1px solid var(--gold);
+  }
+
+  /* CH.03 협찬 & 파트너십 */
+  .partner-box {
+    margin-top: 28px;
+    background: linear-gradient(145deg, #182336, #121A28);
+    border: 1px solid rgba(242, 179, 61, 0.35);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .partner-box h3 {
+    font-family: 'Hahmlet', serif;
+    font-size: 18px;
+    margin: 4px 0 8px;
+  }
+  .partner-box p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat {
+    background: rgba(15, 23, 36, 0.65);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat strong {
+    display: block;
+    color: var(--gold);
+    font-size: 15px;
+  }
+  .stat span {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* 하단 피드백 바 */
+  .feedback {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px dashed var(--line);
+  }
+  .feedback p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .empty {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mark">HEALING SPOT FINDER · ARCHIVE</div>
+    <div class="proto-badge">TRAVEL &amp; STAY ARCHIVE</div>
+  </header>
+
+  <section class="hero">
+    <div class="ch-label">CH. 01 · CURATED JOURNEY</div>
+    <h1>화면 너머의 풍경,<br><em>직접 걷는</em> 프리미엄 여정</h1>
+    <p>인스타그램 릴스와 영상에서 소개한 촬영지·부티크 스테이·골프 리조트의 실제 동선과 예약 정보를 한곳에 모았습니다.</p>
+    <div class="channels">
+      <a class="ch-chip" href="https://blog.naver.com/gusdns" target="_blank" rel="noopener noreferrer"><span class="tag">콘텐츠 여행</span> 네이버 컨따세</a>
+      <a class="ch-chip" href="https://ohmmaya.com" target="_blank" rel="noopener noreferrer"><span class="tag">정통 여행</span> 티스토리 옴므마야</a>
+      <a class="ch-chip" href="https://turnflow.link/@healing-spot-finder" target="_blank" rel="noopener noreferrer"><span class="tag">인스타</span> @healing_spot_finder</a>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="영상 번호(#28, #27)나 도시·호텔명 검색 (예: 취리히, 후쿠오카, 콘월)">
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">전체 큐레이션</button>
+      <button class="tab" data-cat="film">🎬 촬영지 여정 (컨따세)</button>
+      <button class="tab" data-cat="stay">🏨 프리미엄 스테이</button>
+      <button class="tab" data-cat="golf">⛳ 골프·온천 리조트</button>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>CH. 02 · 이번 주 추천 스팟</h2>
+    <span class="count-note" id="countNote">5개 표시 중</span>
+  </div>
+  <section class="grid" id="grid"></section>
+
+  <section class="partner-box">
+    <div class="ch-label">CH. 03 · PARTNERSHIP &amp; MEDIA KIT</div>
+    <h3>호텔 · 리조트 · 관광청 협업 안내</h3>
+    <p>인스타그램 릴스(유입) → 네이버 「컨따세」(스토리·코스) → 티스토리 「옴므마야」(검색 아카이브)까지 3단계 콘텐츠 파이프라인으로 고단가 숙소·투어를 소개합니다.</p>
+    <div class="stats">
+      <div class="stat"><strong>인스타 릴스</strong><span>감성 쇼츠 유입</span></div>
+      <div class="stat"><strong>컨따세</strong><span>촬영지·일정 가이드</span></div>
+      <div class="stat"><strong>옴므마야</strong><span>국내외 통합 리뷰</span></div>
+    </div>
+    <a class="btn btn-gold" href="https://ohmmaya.com" target="_blank" rel="noopener noreferrer" style="width:100%;">옴므마야 미디어 아카이브 보기</a>
+  </section>
+
+  <section class="feedback">
+    <p>이 시안은 <strong>인스타(@healing_spot_finder) · 컨따세 · 옴므마야</strong> 통합용 예시입니다. (낮에 보내드린 「알고사는세상」 쇼핑 허브와 나란히 비교해 보세요.)</p>
+    <div class="card-actions">
+      <a class="btn btn-gold" href="prompt:여행·협찬용 전용 허브 디자인 마음에 들어요. 이 방향으로 전체 계열 정리해요.">이 디자인으로 확정</a>
+      <a class="btn btn-ghost" href="prompt:여행·협찬용 허브 시안에서 수정하고 싶은 부분이 있어요.">수정할 부분 말하기</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const SPOTS = [
+  {
+    no: "#NEW",
+    cat: "film",
+    catLabel: "촬영지 여정",
+    sub: "디즈니+ 메리 베리 러브 · 컨따세",
+    title: "후쿠오카 · 노코노시마 4박 5일 딸기 섬 여정",
+    desc: "지창욱·이마다 미오 촬영지 동선과 료칸·부티크 호텔 3선, 가라쓰 해안 드라이브 코스까지 한 편에 담았습니다.",
+    img: "spot-fukuoka.jpg",
+    blogUrl: "https://blog.naver.com/gusdns/224520273924",
+    bookUrl: "https://blog.naver.com/gusdns/224520273924",
+    bookLabel: "코스 · 숙소 보기"
+  },
+  {
+    no: "#28",
+    cat: "film",
+    catLabel: "촬영지 여정",
+    sub: "영화 어바웃 타임 · 영국 남부",
+    sub2: "콘월 투어",
+    title: "영국 콘월 프라이빗 투어 — 영화 속 해안 마을",
+    desc: "어바웃 타임의 주인공처럼 걷는 콘월 해안 절벽과 정원. 런던 출발 일일·숙박 투어 상품을 연결했습니다.",
+    img: "spot-europe.jpg",
+    blogUrl: "https://blog.naver.com/gusdns",
+    bookUrl: "https://myrealt.rip/zvJ142",
+    bookLabel: "투어 상세 보기"
+  },
+  {
+    no: "#27",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "사랑의 불시착 · 스위스 취리히",
+    title: "La Réserve Eden au Lac Zurich",
+    desc: "취리히 호수가 한눈에 펼쳐지는 5성급 부티크 호텔. 촬영지 감성과 하이엔드 호캉스를 동시에 원하는 분께 추천합니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://myrealt.rip/zpk2c8",
+    bookLabel: "객실 요금 확인"
+  },
+  {
+    no: "#26",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "냉정과 열정사이 · 이탈리아 피렌체",
+    title: "그랜드 호텔 발리오니 (Grand Hotel Baglioni)",
+    desc: "두오모 전망 루프탑과 클래식한 객실. 피렌체 도보 여행의 중심에 선 전통 명문 호텔입니다.",
+    img: "spot-europe.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://myrealt.rip/103298e",
+    bookLabel: "객실 요금 확인"
+  },
+  {
+    no: "#GOLF",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "일본 가고시마 · 겨울 라운드",
+    title: "사츠마 골프 & 온천 리조트 2박 3일",
+    desc: "겨울에도 포근한 가고시마 천연 온천과 36홀·54홀 라운드 패키지. 취소 시한과 실제 포함 내역까지 꼼꼼히 확인했습니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://blog.naver.com/gusdns",
+    bookUrl: "https://travel.showgolf.co.kr/tour01.asp",
+    bookLabel: "패키지 확인"
+  }
+];
+
+let activeCat = "all";
+const grid = document.getElementById("grid");
+const q = document.getElementById("q");
+const countNote = document.getElementById("countNote");
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const list = SPOTS.filter(s => {
+    if (activeCat !== "all" && s.cat !== activeCat) return false;
+    if (!term) return true;
+    const hay = `${s.no} ${s.sub} ${s.title} ${s.desc} ${s.catLabel}`.toLowerCase();
+    return hay.includes(term);
+  });
+  countNote.textContent = `${list.length}개 표시 중`;
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">일치하는 여행지가 없어요. 번호(#28, #27)나 도시 이름으로 다시 검색해 보세요.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(s => `
+    <article class="card">
+      <div class="thumb">
+        <img src="${s.img}" alt="${s.title}">
+        <span class="spot-no">${s.no}</span>
+        <span class="spot-cat">${s.catLabel}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-sub">${s.sub}</div>
+        <h3 class="card-title">${s.title}</h3>
+        <p class="card-desc">${s.desc}</p>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="${s.blogUrl}" target="_blank" rel="noopener noreferrer">블로그 코스</a>
+          <a class="btn btn-gold" href="${s.bookUrl}" target="_blank" rel="noopener noreferrer">${s.bookLabel}</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeCat = btn.dataset.cat;
+  render();
+});
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

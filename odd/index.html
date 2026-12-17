@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html data-wide lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>짜릿기묘한세상 · 특이템 허브</title>
+<style>
+  :root {
+    --bg: #13111C;
+    --surface: #1D1A2B;
+    --surface-2: #272338;
+    --ink: #F7F5FF;
+    --muted: #A9A3C2;
+    --pop: #FF6B35;
+    --pop-soft: rgba(255, 107, 53, 0.15);
+    --line: rgba(247, 245, 255, 0.12);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.55;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap {
+    max-width: 920px; margin: 0 auto;
+    padding: 0 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .notice {
+    font-size: 11.5px; color: var(--muted); text-align: center;
+    padding: 10px 0 4px;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0 12px; border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 18px; letter-spacing: 0.02em; color: var(--pop);
+  }
+  .badge {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--pop); color: var(--pop); background: var(--pop-soft);
+  }
+  .hero { padding: 20px 0 14px; }
+  .hero h1 {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: clamp(24px, 5vw, 34px);
+    line-height: 1.25; margin: 0 0 8px; font-weight: 400;
+  }
+  .hero p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+  .controls {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 18px;
+  }
+  .search-box {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+  }
+  .search-box input {
+    flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+    color: var(--ink); font-size: 14px; font-family: inherit;
+  }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; padding: 7px 13px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent;
+    color: var(--muted); font-size: 13px; cursor: pointer;
+  }
+  .tab.active {
+    background: var(--pop); color: #fff; border-color: var(--pop); font-weight: 700;
+  }
+  .sec-title {
+    font-size: 14px; font-weight: 700; color: var(--pop);
+    margin: 6px 0 10px; display: flex; justify-content: space-between;
+  }
+  .list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 680px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 11px 13px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .item:hover { border-color: var(--pop); transform: translateY(-1px); }
+  .thumb-box {
+    flex: 0 0 auto; width: 64px; height: 64px; border-radius: 12px;
+    overflow: hidden; background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .thumb-box img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .meta-row {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 3px;
+  }
+  .num-pill {
+    display: inline-flex; align-items: center;
+    background: var(--pop-soft); color: var(--pop);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 11px;
+    padding: 1px 6px; border-radius: 6px;
+    border: 1px solid rgba(255,107,53,0.4);
+  }
+  .info { flex: 1; min-width: 0; }
+  .cat-mini { font-size: 11px; color: var(--muted); }
+  .name { font-size: 14.5px; font-weight: 700; word-break: keep-all; }
+  .go {
+    flex: 0 0 auto; padding: 8px 12px; border-radius: 10px;
+    background: var(--pop); color: #fff; font-size: 12.5px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="notice">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</div>
+  <header class="topbar">
+    <div class="brand">🤯 짜릿기묘한세상 · 특이템 허브</div>
+    <div class="badge">전체 33개</div>
+  </header>
+
+  <section class="hero">
+    <h1>방금 쇼츠에서 본 그 물건,<br>번호로 1초 만에 찾기</h1>
+    <p>영상 번호(#01~#33)나 상품 이름으로 검색하거나 카테고리별로 골라 보세요.</p>
+  </section>
+
+  <section class="controls">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="영상 번호(33, 27, 12)나 키워드 검색 (예: 사다리, 홈캠, 인형)">
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">전체 (33개)</button>
+      <button class="tab" data-cat="deco">🛋️ 인테리어·조형물</button>
+      <button class="tab" data-cat="plush">🧸 이색 인형·쿠션</button>
+      <button class="tab" data-cat="tech">🔧 테크·생활·취미</button>
+    </div>
+  </section>
+
+  <div class="sec-title"><span>🔥 쇼츠 소개 아이템</span><span id="cnt" style="color:var(--muted);font-weight:400;"></span></div>
+  <section class="list" id="list"></section>
+</div>
+
+<script>
+const ITEMS = [
+  { no: "33", cat: "deco", catName: "인테리어·조형물", title: "소 모양 현관콘솔 풍수 조각상", url: "https://link.uup.kr/r/-XcPfqgn?pre=1" },
+  { no: "32", cat: "deco", catName: "인테리어·조형물", title: "사슴인형 데코", url: "https://link.uup.kr/r/bu0bPOYf?pre=1" },
+  { no: "31", cat: "deco", catName: "인테리어·조형물", title: "럭셔리 보석 올빼미", url: "https://link.uup.kr/r/8aTFmfiI?pre=1" },
+  { no: "30", cat: "tech", catName: "테크·생활·취미", title: "접이식 9단 사다리", url: "https://link.uup.kr/r/BzuSzCqs?pre=1" },
+  { no: "29", cat: "plush", catName: "이색 인형·쿠션", title: "앙증맞은 수달인형 17cm AMUSE 효달이", url: "https://link.uup.kr/r/frRD2gZC?pre=1" },
+  { no: "28", cat: "deco", catName: "인테리어·조형물", title: "대형산타인형 춤추는 크리스마스 소품 장식 움직이는 캐롤", url: "https://link.uup.kr/r/OoItz19t?pre=1" },
+  { no: "27", cat: "tech", catName: "테크·생활·취미", title: "홈캠 800만화소 4K UHD", url: "https://link.uup.kr/r/KSGu8kBo?pre=1" },
+  { no: "26", cat: "plush", catName: "이색 인형·쿠션", title: "성탄절 행사용 산타모자", url: "https://link.uup.kr/r/Phs6YQRV?pre=1" },
+  { no: "25", cat: "plush", catName: "이색 인형·쿠션", title: "돼지 안고자는 수면 베개", url: "https://link.uup.kr/r/k8sg8e50?pre=1" },
+  { no: "24", cat: "tech", catName: "테크·생활·취미", title: "카토 N게이지 구형 객차 4량 세트", url: "https://link.uup.kr/r/Lmj5azaR?pre=1" },
+  { no: "23", cat: "plush", catName: "이색 인형·쿠션", title: "사막여우 인형", url: "https://link.uup.kr/r/sQFFy5OY?pre=1" },
+  { no: "22", cat: "deco", catName: "인테리어·조형물", title: "염소 동물조형물 야외 정원 장식품", url: "https://link.uup.kr/r/0c_9-9NX?pre=1" },
+  { no: "21", cat: "plush", catName: "이색 인형·쿠션", title: "강아지 인형", url: "https://link.uup.kr/r/SyB0fJhJ?pre=1" },
+  { no: "20", cat: "plush", catName: "이색 인형·쿠션", title: "리얼한 골든 리트리버 인형", url: "https://link.uup.kr/r/UW4JRPs0?pre=1" },
+  { no: "19", cat: "plush", catName: "이색 인형·쿠션", title: "물개 쿠션", url: "https://link.uup.kr/r/CA_A98iS?pre=1" },
+  { no: "18", cat: "plush", catName: "이색 인형·쿠션", title: "대형 얼룩말 인형", url: "https://link.uup.kr/r/ftK_wUbb?pre=1" },
+  { no: "17", cat: "plush", catName: "이색 인형·쿠션", title: "문어 인형", url: "https://link.uup.kr/r/H472o9RR?pre=1" },
+  { no: "16", cat: "plush", catName: "이색 인형·쿠션", title: "쿠션 대형고양이인형", url: "https://link.uup.kr/r/O-c-W2wo?pre=1" },
+  { no: "15", cat: "plush", catName: "이색 인형·쿠션", title: "당나귀 인형", url: "https://link.uup.kr/r/BWUDS5DD?pre=1" },
+  { no: "14", cat: "plush", catName: "이색 인형·쿠션", title: "병아리 품은 엄마 닭", url: "https://link.uup.kr/r/VBLci06Q?pre=1" },
+  { no: "13", cat: "plush", catName: "이색 인형·쿠션", title: "유니콘 인형", url: "https://link.uup.kr/r/_I4i-osk?pre=1" },
+  { no: "12", cat: "tech", catName: "테크·생활·취미", title: "GTA6 Xbox", url: "https://link.uup.kr/r/cWhxYytn?pre=1" },
+  { no: "11", cat: "tech", catName: "테크·생활·취미", title: "칠면조 (후면 흔들리는 와이퍼)", url: "https://link.uup.kr/r/_XVIwRT9?pre=1" },
+  { no: "10", cat: "plush", catName: "이색 인형·쿠션", title: "크리스마스 곰돌이키링 인형", url: "https://link.uup.kr/r/JuSU7Hou?pre=1" },
+  { no: "09", cat: "plush", catName: "이색 인형·쿠션", title: "발바닥 메시지 자수각인 대형큰곰인형", url: "https://link.uup.kr/r/jefZFm7e?pre=1" },
+  { no: "08", cat: "plush", catName: "이색 인형·쿠션", title: "똥 모양 인형 모자", url: "https://link.uup.kr/r/2GFK-vOY?pre=1" },
+  { no: "07", cat: "plush", catName: "이색 인형·쿠션", title: "말 인형", url: "https://link.uup.kr/r/UjnY5jjm?pre=1" },
+  { no: "06", cat: "deco", catName: "인테리어·조형물", title: "매 모형", url: "https://link.uup.kr/r/UKcrTi1T?pre=1" },
+  { no: "05", cat: "tech", catName: "테크·생활·취미", title: "프로스펙스 축구공", url: "https://link.uup.kr/r/fbeUuqiC?pre=1" },
+  { no: "04", cat: "tech", catName: "테크·생활·취미", title: "악어튜브", url: "https://link.uup.kr/r/KXG3cx2u?pre=1" },
+  { no: "03", cat: "tech", catName: "테크·생활·취미", title: "콜 오브 듀티 블랙 옵스 컬렉션", url: "https://link.uup.kr/r/UTXfPie7?pre=1" },
+  { no: "02", cat: "plush", catName: "이색 인형·쿠션", title: "귀여운 대형 뱀 인형", url: "https://link.uup.kr/r/lbaPc4lf?pre=1" },
+  { no: "01", cat: "deco", catName: "인테리어·조형물", title: "모자쓴양철개미피규어", url: "https://link.uup.kr/r/pvZXyhdY?pre=1" }
+];
+let cat = "all";
+const listEl = document.getElementById("list");
+const q = document.getElementById("q");
+const cnt = document.getElementById("cnt");
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const rows = ITEMS.filter(i => {
+    if (cat !== "all" && i.cat !== cat) return false;
+    if (!term) return true;
+    return `${i.no} ${i.title} ${i.catName}`.toLowerCase().includes(term);
+  });
+  cnt.textContent = `${rows.length}개 표시`;
+  listEl.innerHTML = rows.map(i => `
+    <a class="item" href="${i.url}" target="_blank" rel="noopener noreferrer">
+      <div class="thumb-box">
+        <img src="thumbs/${i.no}.jpg" alt="${i.title}">
+      </div>
+      <div class="info">
+        <div class="meta-row">
+          <span class="num-pill">#${i.no}</span>
+          <span class="cat-mini">${i.catName}</span>
+        </div>
+        <div class="name">${i.title}</div>
+      </div>
+      <span class="go">보기</span>
+    </a>
+  `).join("");
+}
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); cat = b.dataset.cat; render();
+});
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

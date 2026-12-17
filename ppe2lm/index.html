@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html data-wide lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ppe2lm · K-Drama &amp; Movie Spots</title>
+<style>
+  :root {
+    --bg: #101216;
+    --surface: #181C23;
+    --surface-2: #212731;
+    --ink: #F4F2ED;
+    --muted: #9BA3B0;
+    --accent: #E85D4A;
+    --accent-soft: rgba(232, 93, 74, 0.14);
+    --line: rgba(244, 242, 237, 0.12);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 18px calc(36px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0 12px; border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .badge {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--accent); color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .hero { padding: 26px 0 18px; }
+  .hero-kicker {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 0.16em; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .hero h1 {
+    font-family: 'Bodoni Moda', 'Pretendard', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    line-height: 1.22; margin: 0 0 10px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; max-width: 620px; }
+  .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip {
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px;
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .chip strong { color: var(--accent); margin-right: 4px; }
+  .controls {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 20px;
+  }
+  .search-box {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+  }
+  .search-box input {
+    flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+    color: var(--ink); font-size: 14px; font-family: inherit;
+  }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent;
+    color: var(--muted); font-size: 13px; cursor: pointer;
+  }
+  .tab.active {
+    background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700;
+  }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .thumb { position: relative; aspect-ratio: 16/10; background: #1C222D; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .spot-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(16,18,22,0.88); color: var(--accent);
+    border: 1px solid var(--accent); font-size: 11.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+  .sub { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+  .title { font-size: 17px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; }
+  .desc { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; flex: 1; }
+  .actions { display: flex; gap: 8px; }
+  .btn {
+    flex: 1; min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px; font-size: 13px; font-weight: 600; padding: 0 12px;
+  }
+  .btn-ghost { background: var(--surface-2); border: 1px solid var(--line); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .feedback {
+    margin-top: 24px; padding: 16px; border-radius: var(--radius);
+    background: var(--surface); border: 1px dashed var(--line);
+  }
+  .feedback p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">PPE2LM · GLOBAL SPOT GUIDE</div>
+    <div class="badge">K-CONTENT TRAVEL</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-kicker">YOUTUBE @PPE2LM · K-CONTENT &amp; FILM TRAVEL</div>
+    <h1>Saw it in a <em>K-Drama</em>?<br>Go there for real.</h1>
+    <p>Filming locations, real transit routes, and curated stays from the shorts — built for global viewers without mixing Korean-only links.</p>
+    <div class="social-row">
+      <a class="chip" href="https://www.youtube.com/@ppe2lm" target="_blank" rel="noopener noreferrer"><strong>YT</strong> @ppe2lm (98 videos)</a>
+      <a class="chip" href="https://tempick.biz/ppe2lm" target="_blank" rel="noopener noreferrer"><strong>IG/Threads</strong> Global SNS</a>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E85D4A" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search show, city, or spot (e.g. Fukuoka, Zurich, Goblin)">
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">All Spots</button>
+      <button class="tab" data-cat="kdrama">🎬 K-Drama &amp; Series</button>
+      <button class="tab" data-cat="movie">🎞️ Global Films</button>
+      <button class="tab" data-cat="stay">🏨 Featured Stays</button>
+    </div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+</div>
+
+<script>
+const ITEMS = [
+  {
+    tag: "EP.01 · SERIES",
+    cat: "kdrama",
+    sub: "Disney+ Merry Berry Love · Japan",
+    title: "Fukuoka & Nokonoshima Island 4N5D Route",
+    desc: "Exact ferry piers, strawberry farm stops, and boutique stays near Hakata & Karatsu featured in the new series.",
+    img: "kdrama-fukuoka.jpg",
+    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    book: "https://www.trip.com/t/CjttiCBkbX2"
+  },
+  {
+    tag: "EP.27 · K-DRAMA",
+    cat: "stay",
+    sub: "Crash Landing on You · Switzerland",
+    title: "La Réserve Eden au Lac Zurich",
+    desc: "Lakeside 5-star boutique stay in Zurich with panoramic views and direct access to filming landmarks.",
+    img: "stay-zurich.jpg",
+    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    book: "https://myrealt.rip/zpk2c8"
+  },
+  {
+    tag: "EP.28 · FILM",
+    cat: "movie",
+    sub: "About Time · Cornwall, UK",
+    title: "Cornwall Coastal Filming Spots Tour",
+    desc: "Walk the exact coastal cliffs and manor gardens from the movie. Day & overnight routes from London.",
+    img: "kmovie-europe.jpg",
+    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    book: "https://myrealt.rip/zvJ142"
+  },
+  {
+    tag: "EP.24 · K-DRAMA",
+    cat: "kdrama",
+    sub: "Goblin (Guardian) · Quebec City",
+    title: "Hôtel Le Bonne Entente & Old Quebec",
+    desc: "Iconic autumn & winter filming spots across Old Quebec paired with a quiet luxury stay.",
+    img: "kmovie-europe.jpg",
+    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    book: "https://myrealt.rip/13Dik54"
+  }
+];
+let cat = "all";
+const grid = document.getElementById("grid");
+const q = document.getElementById("q");
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const list = ITEMS.filter(i => {
+    if (cat !== "all" && i.cat !== cat) return false;
+    if (!term) return true;
+    return `${i.tag} ${i.sub} ${i.title} ${i.desc}`.toLowerCase().includes(term);
+  });
+  grid.innerHTML = list.map(i => `
+    <article class="card">
+      <div class="thumb"><img src="${i.img}" alt="${i.title}"><span class="spot-tag">${i.tag}</span></div>
+      <div class="body">
+        <div class="sub">${i.sub}</div>
+        <h3 class="title">${i.title}</h3>
+        <p class="desc">${i.desc}</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="${i.yt}" target="_blank" rel="noopener noreferrer">Watch Short</a>
+          <a class="btn btn-accent" href="${i.book}" target="_blank" rel="noopener noreferrer">Check Stay / Tour</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); cat = b.dataset.cat; render();
+});
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
