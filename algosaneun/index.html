@@ -182,6 +182,70 @@
   }
   .spot-note { margin-top: 9px; padding: 0 2px; font-size: 10.5px; color: #94a3b8; }
 
+  /* ─── 인라인 딜 박스 (토스쇼핑 · 명절선물 · 가전제품) ─── */
+  .deal-box { margin-bottom: 0; }
+  .deal-box.box-toss {
+    --bx-main: #1d6ff2;
+    --bx-soft: #e8f3ff;
+    --bx-border: #bfdbfe;
+    --bx-border-strong: #93c5fd;
+    --bx-hook: #1d4ed8;
+    --bx-grad: linear-gradient(135deg, #4d97ff 0%, #1d6ff2 100%);
+    --bx-shadow: rgba(49, 130, 246, 0.09);
+    --bx-glow: rgba(49, 130, 246, 0.20);
+    --bx-badge: rgba(49, 130, 246, 0.35);
+  }
+  .deal-box.box-gift {
+    --bx-main: #b45309;
+    --bx-soft: #fffbeb;
+    --bx-border: #fde68a;
+    --bx-border-strong: #fbbf24;
+    --bx-hook: #92400e;
+    --bx-grad: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    --bx-shadow: rgba(217, 119, 6, 0.10);
+    --bx-glow: rgba(217, 119, 6, 0.20);
+    --bx-badge: rgba(217, 119, 6, 0.35);
+  }
+  .deal-box.box-appliance {
+    --bx-main: #0d9488;
+    --bx-soft: #ecfeff;
+    --bx-border: #99f6e4;
+    --bx-border-strong: #5eead4;
+    --bx-hook: #0f766e;
+    --bx-grad: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+    --bx-shadow: rgba(13, 148, 136, 0.10);
+    --bx-glow: rgba(13, 148, 136, 0.20);
+    --bx-badge: rgba(13, 148, 136, 0.35);
+  }
+  .deal-box { border-color: var(--bx-border); box-shadow: 0 10px 26px var(--bx-shadow); }
+  .deal-box .spot-head { flex-wrap: wrap; row-gap: 6px; }
+  .deal-box .spot-kicker { color: var(--bx-main); }
+  .deal-box .spot-updated { color: var(--bx-main); background: var(--bx-soft); border-color: var(--bx-border); }
+  .deal-box .spot-card { border-color: var(--bx-border); }
+  .deal-box .spot-card:hover { border-color: var(--bx-border-strong); box-shadow: 0 12px 24px var(--bx-glow); }
+  .deal-box .spot-rank { background: var(--bx-grad); box-shadow: 0 2px 6px var(--bx-badge); }
+  .deal-box .spot-hook { color: var(--bx-hook); }
+  .deal-box .spot-price { color: var(--bx-main); }
+  .deal-box .spot-cta { background: var(--bx-grad); box-shadow: 0 3px 8px var(--bx-badge); }
+  .deal-box .spot-media { display: flex; }
+  .spot-ph {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    min-height: 100%;
+    color: #fff;
+    text-align: center;
+    user-select: none;
+  }
+  .spot-ph.toss { background: linear-gradient(135deg, #4d97ff 0%, #1d6ff2 100%); }
+  .spot-ph.toss .ph-brand { font-size: 22px; font-weight: 900; letter-spacing: 0.05em; line-height: 1; }
+  .spot-ph.toss .ph-num { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.92; }
+  .spot-ph.gift { background: linear-gradient(135deg, #fbbf24 0%, #ef4444 100%); font-size: 40px; line-height: 1; }
+
   .search-box {
     position: sticky;
     top: 10px;
@@ -459,6 +523,10 @@
     .cta-btn { font-size: 11px; padding: 6px 8px; border-radius: 9px; }
     .deal-banner { padding: 10px 11px; gap: 8px; }
     .deal-banner-badge { font-size: 10.5px; padding: 4px 9px; }
+    .deal-box .spot-updated { font-size: 10px; padding: 3px 8px; }
+    .spot-ph.toss .ph-brand { font-size: 19px; }
+    .spot-ph.toss .ph-num { font-size: 10px; }
+    .spot-ph.gift { font-size: 34px; }
   }
 </style>
 </head>
@@ -541,6 +609,95 @@ let currentCat = 'all';
 
 const SPOT_ITEMS = DATA.filter(item => item.spot);
 
+// ─── 인라인 딜 박스 (전체 보기 · 검색 없음일 때만) ───
+const BOX_ONLY = item => item.catLabel.includes('토스') || item.catLabel.includes('선물');
+const APPLIANCE_NOS = ['#51', '#42', '#41', '#40', '#29', '#07'];
+const DEAL_BOXES = {
+  toss: {
+    cls: 'box-toss',
+    ph: 'toss',
+    name: '토스쇼핑 특가 박스',
+    items: DATA.filter(item => item.catLabel.includes('토스')),
+    kicker: "TOSS SHOPPING · TODAY'S DEAL",
+    title: '💙 토스쇼핑 특가 박스',
+    chip: '⏰ 매일 00:00 · 08:00 오픈',
+    hook: '⏰ 매일 00:00 · 08:00 하루특가',
+    label: '오늘의 특가',
+    cta: '토스특가 보기 →',
+    note: '토스쇼핑 하루특가 기준 · 가격·재고는 수시로 변동될 수 있어요.'
+  },
+  gift: {
+    cls: 'box-gift',
+    ph: 'gift',
+    name: '명절선물 박스',
+    items: DATA.filter(item => item.catLabel.includes('선물')),
+    kicker: 'SEASON GIFT GUIDE',
+    title: '🎁 명절선물 박스',
+    chip: '선물 릴레이 블로그',
+    hook: '선물 릴레이 블로그 후기',
+    label: '명절 선물',
+    cta: '글 보기 →',
+    note: '선물 릴레이 블로그의 선물 후기·가이드예요.'
+  },
+  appliance: {
+    cls: 'box-appliance',
+    ph: 'appliance',
+    name: '가전제품 박스',
+    items: APPLIANCE_NOS.map(no => DATA.find(item => item.no === no)).filter(Boolean),
+    kicker: 'HOME APPLIANCE PICKS',
+    title: '🧺 가전제품 박스',
+    chip: '가전 쇼츠 모음',
+    hook: '쇼츠에서 소개한 가전템',
+    label: '가전 추천',
+    cta: '최저가 확인 →',
+    note: '쇼츠에서 소개한 제품 · 가격·재고는 수시로 변동될 수 있어요.'
+  }
+};
+const BOX_AFTER = { '#42': 'toss', '#22': 'gift', '#12': 'appliance' };
+
+function spotMediaHtml(box, item) {
+  if (item.img) {
+    return `<img src="${item.img}" alt="${item.title}" loading="lazy">`;
+  }
+  if (box.ph === 'toss') {
+    const num = item.no.replace(/^TOSS\s*/i, '');
+    return `<div class="spot-ph toss" aria-hidden="true"><span class="ph-brand">TOSS</span><span class="ph-num">${num}</span></div>`;
+  }
+  return `<div class="spot-ph gift" aria-hidden="true">🎁</div>`;
+}
+
+function boxHtml(key) {
+  const box = DEAL_BOXES[key];
+  return `
+  <section class="spotlight deal-box ${box.cls}" aria-label="${box.name}">
+    <div class="spot-head">
+      <div>
+        <span class="spot-kicker">${box.kicker}</span>
+        <h2>${box.title}</h2>
+      </div>
+      <span class="spot-updated">${box.chip}</span>
+    </div>
+    <div class="spot-grid">
+      ${box.items.map(item => `
+      <a class="spot-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+        <div class="spot-media">
+          ${spotMediaHtml(box, item)}
+          <span class="spot-rank">${item.no}</span>
+        </div>
+        <div class="spot-body">
+          <div class="spot-title">${item.title}</div>
+          <div class="spot-hook">${box.hook}</div>
+          <div class="spot-bottom">
+            <span class="spot-price">${box.label}</span>
+            <span class="spot-cta">${box.cta}</span>
+          </div>
+        </div>
+      </a>`).join('')}
+    </div>
+    <p class="spot-note">${box.note}</p>
+  </section>`;
+}
+
 function thumbHtml(item) {
   if (item.img) {
     return `<img class="thumb" src="${item.img}" alt="${item.title}" loading="lazy">`;
@@ -621,14 +778,19 @@ function render() {
       || item.catLabel.toLowerCase().includes(q);
   });
 
+  // 전체 보기 · 검색 없음: 토스/명절선물 박스로 보여 줄 12개는 하단 리스트에서 빼고 박스를 인라인 삽입
+  const showInlineBoxes = currentCat === 'all' && !q;
+  const listItems = showInlineBoxes ? filtered.filter(item => !BOX_ONLY(item)) : filtered;
+
   countEl.textContent = `총 ${filtered.length}개`;
-  if (filtered.length === 0) {
+  if (listItems.length === 0) {
     listEl.innerHTML = '';
     emptyEl.style.display = 'block';
     return;
   }
   emptyEl.style.display = 'none';
-  listEl.innerHTML = filtered.map(item => `
+  listEl.innerHTML = listItems.map(item => {
+    const card = `
     <a class="card ${cardCls(item)}" href="${item.url}" target="_blank" rel="noopener noreferrer">
       ${thumbHtml(item)}
       <div class="meta">
@@ -641,8 +803,10 @@ function render() {
         ${subHtml(item)}
       </div>
       <span class="cta-btn">${item.cta} →</span>
-    </a>
-  `).join('');
+    </a>`;
+    const boxKey = showInlineBoxes ? BOX_AFTER[item.no] : null;
+    return boxKey ? card + boxHtml(boxKey) : card;
+  }).join('');
 }
 
 tabs.forEach(t => t.addEventListener('click', () => {
