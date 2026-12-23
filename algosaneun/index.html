@@ -14,6 +14,11 @@
     --navy: #0f2744;
     --accent: #2563eb;
     --accent-soft: #eff6ff;
+    --hot: #e02424;
+    --hot-soft: #fff1f0;
+    --hot-grad: linear-gradient(135deg, #ff6b35 0%, #e02424 100%);
+    --toss: #3182f6;
+    --toss-soft: #e8f3ff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -21,14 +26,15 @@
     background: var(--bg);
     color: var(--ink);
     line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
   }
   .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 48px; }
   .hero {
-    background: linear-gradient(135deg, #0f2744 0%, #1e3a8a 100%);
+    background: radial-gradient(circle at 88% 12%, rgba(96, 165, 250, 0.38) 0%, rgba(96, 165, 250, 0) 46%), linear-gradient(135deg, #0f2744 0%, #1e3a8a 100%);
     color: #fff;
     border-radius: 18px;
     padding: 22px 20px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     box-shadow: 0 10px 26px rgba(15, 39, 68, 0.16);
   }
   .hero-badge {
@@ -55,6 +61,127 @@
     font-weight: 600;
   }
   .hero-link:hover { background: rgba(255,255,255,0.24); }
+
+  /* ─── 오늘의 핫딜 픽 (스포트라이트) ─── */
+  .spotlight {
+    background: #fff;
+    border: 1.5px solid #ffd9d2;
+    border-radius: 18px;
+    padding: 15px 13px 13px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 26px rgba(224, 36, 36, 0.09);
+  }
+  .spot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 0 2px;
+  }
+  .spot-kicker {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--hot);
+    margin-bottom: 2px;
+  }
+  .spot-head h2 {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .spot-updated {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--hot);
+    background: var(--hot-soft);
+    border: 1px solid #fecaca;
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .spot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .spot-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1.5px solid #ffd9d2;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .14s, box-shadow .14s, border-color .14s;
+  }
+  .spot-card:hover {
+    transform: translateY(-3px);
+    border-color: #f87171;
+    box-shadow: 0 12px 24px rgba(224, 36, 36, 0.18);
+  }
+  .spot-card:active { transform: translateY(-1px) scale(0.99); }
+  .spot-media { position: relative; aspect-ratio: 1 / 1; background: #f8fafc; }
+  .spot-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .spot-rank {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--hot-grad);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(224, 36, 36, 0.35);
+  }
+  .spot-rocket {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+  }
+  .spot-body { padding: 10px 10px 11px; display: flex; flex-direction: column; flex: 1; }
+  .spot-title {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    margin-bottom: 4px;
+  }
+  .spot-hook {
+    font-size: 11px;
+    font-weight: 600;
+    color: #b91c1c;
+    line-height: 1.4;
+    word-break: keep-all;
+    margin-bottom: 9px;
+    flex: 1;
+  }
+  .spot-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .spot-price { font-size: 15px; font-weight: 900; color: var(--hot); letter-spacing: -0.03em; white-space: nowrap; }
+  .spot-cta {
+    display: inline-block;
+    background: var(--hot-grad);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 9px;
+    border-radius: 9px;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(224, 36, 36, 0.28);
+  }
+  .spot-note { margin-top: 9px; padding: 0 2px; font-size: 10.5px; color: #94a3b8; }
+
   .search-box {
     position: sticky;
     top: 10px;
@@ -72,6 +199,7 @@
     padding: 8px 12px;
     box-shadow: 0 2px 10px rgba(15,23,42,0.04);
   }
+  .search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
   .search-wrap input {
     flex: 1;
     border: none;
@@ -79,6 +207,7 @@
     font-size: 14.5px;
     color: var(--ink);
     background: transparent;
+    min-width: 0;
   }
   .clear-btn {
     display: none;
@@ -114,6 +243,49 @@
     color: var(--muted);
     margin: 6px 2px 10px;
   }
+
+  /* ─── 토스 특가 오픈 안내 바 ─── */
+  .deal-banner {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #e8f3ff 0%, #f7fbff 100%);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .deal-banner-logo {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--toss);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(49, 130, 246, 0.3);
+  }
+  .deal-banner-txt { flex: 1; min-width: 160px; font-size: 11.5px; color: #1e40af; line-height: 1.45; }
+  .deal-banner-txt strong { display: block; font-size: 13px; font-weight: 800; color: #0b3b8c; }
+  .deal-banner-txt b { color: #1d4ed8; }
+  .deal-banner-badge {
+    flex-shrink: 0;
+    background: var(--toss);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(49, 130, 246, 0.28);
+  }
+
   .list { display: flex; flex-direction: column; gap: 10px; }
   .card {
     display: flex;
@@ -132,18 +304,23 @@
     border-color: #93c5fd;
     box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
   }
+  .card:active { transform: scale(0.992); }
+  .card.deal-new { border-color: #fde2dd; background: linear-gradient(180deg, #ffffff 0%, #fff8f7 100%); }
+  .card.deal-new:hover { border-color: #fca5a5; box-shadow: 0 8px 18px rgba(224, 36, 36, 0.12); }
+  .card.deal-toss { border-color: #dbeafe; background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%); }
+  .card.deal-toss:hover { border-color: #93c5fd; box-shadow: 0 8px 18px rgba(49, 130, 246, 0.12); }
   .thumb {
-    width: 68px;
-    height: 68px;
-    border-radius: 10px;
+    width: 72px;
+    height: 72px;
+    border-radius: 11px;
     object-fit: cover;
     background: #e2e8f0;
     flex-shrink: 0;
   }
   .thumb-ph {
-    width: 68px;
-    height: 68px;
-    border-radius: 10px;
+    width: 72px;
+    height: 72px;
+    border-radius: 11px;
     background: var(--accent-soft);
     color: var(--accent);
     display: flex;
@@ -154,9 +331,14 @@
     flex-shrink: 0;
     text-align: center;
     padding: 4px;
+    line-height: 1.25;
   }
+  .thumb-ph.new { background: var(--hot-grad); color: #fff; font-size: 11.5px; box-shadow: 0 4px 10px rgba(224, 36, 36, 0.25); }
+  .thumb-ph.toss { background: linear-gradient(135deg, #4d97ff 0%, #1d6ff2 100%); color: #fff; font-size: 11.5px; box-shadow: 0 4px 10px rgba(49, 130, 246, 0.25); }
+  .thumb-ph.gift { background: linear-gradient(135deg, #fbbf24 0%, #ef4444 100%); color: #fff; font-size: 26px; }
+  .thumb-ph.blog { background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%); color: #fff; font-size: 26px; }
   .meta { flex: 1; min-width: 0; }
-  .meta-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .meta-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap; }
   .badge-no {
     font-size: 11px;
     font-weight: 800;
@@ -164,20 +346,73 @@
     background: var(--accent-soft);
     padding: 2px 7px;
     border-radius: 6px;
+    white-space: nowrap;
   }
+  .badge-no.b-new { color: #fff; background: var(--hot-grad); }
+  .badge-no.b-toss { color: #fff; background: var(--toss); }
+  .badge-no.b-blog { color: #6d28d9; background: #f3e8ff; }
   .badge-cat { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .deal-flag {
+    font-size: 10px;
+    font-weight: 800;
+    color: #b91c1c;
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    padding: 1px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
   .title {
     font-size: 14.5px;
     font-weight: 700;
     color: var(--ink);
     word-break: keep-all;
   }
-  .cta {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
+  .sub {
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .sub.hook { color: #b91c1c; font-weight: 600; }
+  .sub.toss-sub { color: #1d6ff2; font-weight: 600; }
+  .price-tag {
+    display: inline-block;
+    margin-left: 4px;
+    background: var(--hot-soft);
+    color: #d61f1f;
+    border: 1px solid #fecaca;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 6px;
     white-space: nowrap;
-    padding-left: 6px;
+  }
+  .cta-btn {
+    flex-shrink: 0;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 7px 10px;
+    white-space: nowrap;
+    transition: filter .12s;
+  }
+  .card:hover .cta-btn { filter: brightness(0.97); }
+  .card.deal-new .cta-btn {
+    color: #fff;
+    background: var(--hot-grad);
+    border-color: transparent;
+    box-shadow: 0 3px 8px rgba(224, 36, 36, 0.25);
+  }
+  .card.deal-toss .cta-btn {
+    color: #fff;
+    background: var(--toss);
+    border-color: transparent;
+    box-shadow: 0 3px 8px rgba(49, 130, 246, 0.25);
   }
   .empty {
     display: none;
@@ -199,6 +434,31 @@
     color: var(--muted);
     line-height: 1.6;
   }
+
+  /* ─── 모바일 (≤ 600px) ─── */
+  @media (max-width: 600px) {
+    .wrap { padding: 12px 12px 44px; }
+    .hero { padding: 19px 17px; border-radius: 16px; }
+    .hero h1 { font-size: 20px; }
+    .spotlight { padding: 13px 11px 11px; border-radius: 16px; }
+    .spot-head h2 { font-size: 17px; }
+    .spot-grid { display: flex; flex-direction: column; gap: 9px; }
+    .spot-card { flex-direction: row; align-items: stretch; }
+    .spot-media { width: 106px; min-width: 106px; aspect-ratio: auto; }
+    .spot-rank { top: 6px; left: 6px; font-size: 10px; padding: 2px 6px; }
+    .spot-rocket { top: 6px; right: 6px; font-size: 9px; padding: 2px 5px; }
+    .spot-body { padding: 9px 10px; }
+    .spot-title { font-size: 13.5px; }
+    .spot-hook { font-size: 11.5px; margin-bottom: 6px; }
+    .spot-price { font-size: 14.5px; }
+    .spot-cta { font-size: 11px; padding: 5px 8px; }
+    .card { gap: 10px; padding: 10px; }
+    .thumb, .thumb-ph { width: 64px; height: 64px; border-radius: 10px; }
+    .title { font-size: 13.5px; }
+    .cta-btn { font-size: 11px; padding: 6px 8px; border-radius: 9px; }
+    .deal-banner { padding: 10px 11px; gap: 8px; }
+    .deal-banner-badge { font-size: 10.5px; padding: 4px 9px; }
+  }
 </style>
 </head>
 <body>
@@ -212,6 +472,18 @@
       <a class="hero-link" href="https://blog.naver.com/ai100ok" target="_blank" rel="noopener noreferrer">📝 알뜰비서 블로그</a>
       <a class="hero-link" href="https://blog.naver.com/kje9999" target="_blank" rel="noopener noreferrer">🎁 선물 릴레이</a>
     </div>
+  </section>
+
+  <section class="spotlight" id="spotlight" aria-label="오늘의 핫딜 픽">
+    <div class="spot-head">
+      <div>
+        <span class="spot-kicker">TODAY'S HOT PICK</span>
+        <h2>🔥 오늘의 핫딜 픽</h2>
+      </div>
+      <span class="spot-updated">매일 새로운 특가</span>
+    </div>
+    <div class="spot-grid" id="spotGrid"></div>
+    <p class="spot-note">쿠팡 골드박스 기준 · 가격·재고는 수시로 변동될 수 있어요.</p>
   </section>
 
   <div class="search-box">
@@ -228,8 +500,17 @@
   </div>
 
   <div class="count-row">
-    <span id="countText">총 70개</span>
+    <span id="countText">총 72개</span>
     <span>알고사는세상 공식 허브</span>
+  </div>
+
+  <div class="deal-banner" id="dealBanner">
+    <div class="deal-banner-logo">TOSS</div>
+    <div class="deal-banner-txt">
+      <strong>토스 하루특가</strong>
+      매일 <b>00:00</b> · <b>08:00</b> 새로운 특가가 열려요 · 쿠팡 골드박스도 매일 갱신!
+    </div>
+    <span class="deal-banner-badge">⏰ 토스 하루특가 매일 00:00 · 08:00 오픈</span>
   </div>
 
   <div id="list" class="list"></div>
@@ -243,21 +524,91 @@
 </div>
 
 <script>
-const DATA = [{"no": "#51", "num": 51, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "한경희 복합식가습기 5L 가열식 데코서클", "url": "https://link.coupang.com/a/jF6FZXQlxI", "img": "thumbs/51.jpg", "cta": "최저가 확인하기"}, {"no": "#50", "num": 50, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "리브문 304 스테인리스 회전식 치즈 강판", "url": "https://link.coupang.com/a/jF27oyWCs0", "img": "thumbs/50.jpg", "cta": "최저가 확인하기"}, {"no": "#49", "num": 49, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "일회용 원터치 그릴 (일회용 직화그릴)", "url": "https://link.coupang.com/a/jCsEf8Thg4", "img": "thumbs/49.jpg", "cta": "최저가 확인하기"}, {"no": "#48", "num": 48, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "전자레인지 샌드위치 메이커", "url": "https://link.coupang.com/a/jw930sPM5c", "img": "thumbs/48.jpg", "cta": "최저가 확인하기"}, {"no": "#47", "num": 47, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "보풀제거기", "url": "https://link.coupang.com/a/jp0xd7EaCy", "img": "thumbs/47.jpg", "cta": "최저가 확인하기"}, {"no": "#46", "num": 46, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "욕실선반", "url": "https://link.coupang.com/a/jgmVWc19SS", "img": "thumbs/46.jpg", "cta": "최저가 확인하기"}, {"no": "#45", "num": 45, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "식기건조매트", "url": "https://link.coupang.com/a/jggFSVlsl2", "img": "thumbs/45.jpg", "cta": "최저가 확인하기"}, {"no": "#44", "num": 44, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "아이스 큐브", "url": "https://link.coupang.com/a/jehI6csXme", "img": "thumbs/44.jpg", "cta": "최저가 확인하기"}, {"no": "#43", "num": 43, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "초강력 커버 줄눈 마카 펜", "url": "https://link.coupang.com/a/jctvbHerUi", "img": "thumbs/43.jpg", "cta": "최저가 확인하기"}, {"no": "#42", "num": 42, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "휴대용 미니세탁기", "url": "https://link.coupang.com/a/iOmaP5EGPs", "img": "thumbs/42.jpg", "cta": "최저가 확인하기"}, {"no": "#41", "num": 41, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "키친아트 자동급수 보온포트", "url": "https://link.coupang.com/a/iOomYol7lI", "img": "thumbs/41.jpg", "cta": "최저가 확인하기"}, {"no": "#40", "num": 40, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "다기능 미니 밥솥", "url": "https://link.coupang.com/a/iOlT77noLQ", "img": "thumbs/40.jpg", "cta": "최저가 확인하기"}, {"no": "#39", "num": 39, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "수중 트레드밀", "url": "https://link.coupang.com/a/iOn4QuPuAS", "img": "thumbs/39.jpg", "cta": "최저가 확인하기"}, {"no": "#38", "num": 38, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "전기자전거", "url": "https://link.coupang.com/a/iFsRnPs9K0", "img": "thumbs/38.jpg", "cta": "최저가 확인하기"}, {"no": "#37", "num": 37, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "초소형 홈캠", "url": "https://link.coupang.com/a/iCJWhkXPtk", "img": "thumbs/37.jpg", "cta": "최저가 확인하기"}, {"no": "#36", "num": 36, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "USB 크리스마스 조명등", "url": "https://link.coupang.com/a/iCrF8Q80Si", "img": "thumbs/36.jpg", "cta": "최저가 확인하기"}, {"no": "#35", "num": 35, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "밀랍랩", "url": "https://link.coupang.com/a/iCRAawxPxI", "img": "thumbs/35.jpg", "cta": "최저가 확인하기"}, {"no": "#34", "num": 34, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "토네이도 화로대", "url": "https://link.coupang.com/a/izeQYqiXrE", "img": "thumbs/34.jpg", "cta": "최저가 확인하기"}, {"no": "#33", "num": 33, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "골전도 카메라 이어폰", "url": "https://link.coupang.com/a/iE5MQbfvae", "img": "thumbs/33.jpg", "cta": "최저가 확인하기"}, {"no": "#32", "num": 32, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "세탁세제 컵 거치대", "url": "https://link.coupang.com/a/ir4Qdr35cO", "img": "thumbs/32.jpg", "cta": "최저가 확인하기"}, {"no": "#31", "num": 31, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "실리콘 랩", "url": "https://link.coupang.com/a/ilBYvxaFOe", "img": "thumbs/31.jpg", "cta": "최저가 확인하기"}, {"no": "#30", "num": 30, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "MC2 에어쿠션 이어폰", "url": "https://link.coupang.com/a/ilJaEO1C5Q", "img": "thumbs/30.jpg", "cta": "최저가 확인하기"}, {"no": "#29", "num": 29, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "샤크 무선청소기", "url": "https://link.coupang.com/a/iic2rp8a8i", "img": "thumbs/29.jpg", "cta": "최저가 확인하기"}, {"no": "#28", "num": 28, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "여행용 에어베개", "url": "https://link.coupang.com/a/ixdKI27UJg", "img": "thumbs/28.jpg", "cta": "최저가 확인하기"}, {"no": "#27", "num": 27, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "욕실 곰팡이 제거제", "url": "https://link.coupang.com/a/ilNhgoIL6q", "img": "thumbs/27.jpg", "cta": "최저가 확인하기"}, {"no": "#26", "num": 26, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "노우즈 팩", "url": "https://link.coupang.com/a/isHVZdq0JM", "img": "thumbs/26.jpg", "cta": "최저가 확인하기"}, {"no": "#25", "num": 25, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "강아지 배변판", "url": "https://link.coupang.com/a/isCMhDXENU", "img": "thumbs/25.jpg", "cta": "최저가 확인하기"}, {"no": "#24", "num": 24, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "SIAX FOLD BUDS 클립형 접이식 블루투스 이어폰", "url": "https://link.coupang.com/a/ilyyLL3xts", "img": "thumbs/24.jpg", "cta": "최저가 확인하기"}, {"no": "#23", "num": 23, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "한성Y감자칼 (10개들이)", "url": "https://link.coupang.com/a/ilx4aGNfgW", "img": "thumbs/23.jpg", "cta": "최저가 확인하기"}, {"no": "#22", "num": 22, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "7-in-1 핸드폰 청소키트", "url": "https://link.coupang.com/a/h9XhVnzG6m", "img": "thumbs/22.jpg", "cta": "최저가 확인하기"}, {"no": "#21", "num": 21, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "MOVA 자전 지구본", "url": "https://link.coupang.com/a/h9WDOc8pnE", "img": "thumbs/21.jpg", "cta": "최저가 확인하기"}, {"no": "#20", "num": 20, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "일본 아케보노 자동배수 쌀 세척볼", "url": "https://link.coupang.com/a/h9Vs73TizQ", "img": "thumbs/20.jpg", "cta": "최저가 확인하기"}, {"no": "#19", "num": 19, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "차코랩 텀블러", "url": "https://link.coupang.com/a/h1Uctt3YR2", "img": "thumbs/19.jpg", "cta": "최저가 확인하기"}, {"no": "#18", "num": 18, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "컨테이너 가스버너", "url": "https://link.coupang.com/a/h1wh6LktYy", "img": "thumbs/18.jpg", "cta": "최저가 확인하기"}, {"no": "#17", "num": 17, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "파티션 발난로", "url": "https://link.coupang.com/a/h1w5FkRjzM", "img": "thumbs/17.jpg", "cta": "최저가 확인하기"}, {"no": "#16", "num": 16, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "마사지건", "url": "https://link.coupang.com/a/h1qBuMQEUu", "img": "thumbs/16.jpg", "cta": "최저가 확인하기"}, {"no": "#15", "num": 15, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "치약짜개", "url": "https://link.coupang.com/a/h1lgWA80ke", "img": "thumbs/15.jpg", "cta": "최저가 확인하기"}, {"no": "#14", "num": 14, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "빈백 소파침대", "url": "https://link.coupang.com/a/hZ6Jg2zL9o", "img": "thumbs/14.jpg", "cta": "최저가 확인하기"}, {"no": "#13", "num": 13, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "에어 다리미", "url": "https://link.coupang.com/a/hK9LawXmH6", "img": "thumbs/13.jpg", "cta": "최저가 확인하기"}, {"no": "#12", "num": 12, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "아이언맨 헬멧", "url": "https://link.coupang.com/a/iv0ZpaqkI8", "img": "thumbs/12.jpg", "cta": "최저가 확인하기"}, {"no": "#11", "num": 11, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "자동차 와이퍼 자동 리프터", "url": "https://link.coupang.com/a/iv1Mo9bVvM", "img": "thumbs/11.jpg", "cta": "최저가 확인하기"}, {"no": "#10", "num": 10, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "초강력 네오디뮴 낚시 자석", "url": "https://link.coupang.com/a/hKNpUGp9uS", "img": "thumbs/10.jpg", "cta": "최저가 확인하기"}, {"no": "#09", "num": 9, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "기타 코드 연습기", "url": "https://link.coupang.com/a/hKeA30hKWO", "img": "thumbs/09.jpg", "cta": "최저가 확인하기"}, {"no": "#08", "num": 8, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "안경 걸이 자석 홀더", "url": "https://link.coupang.com/a/hK7bLSlXtB", "img": "thumbs/08.jpg", "cta": "최저가 확인하기"}, {"no": "#07", "num": 7, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "삼성 오디세이 커브드 게이밍 모니터", "url": "https://link.coupang.com/a/ivZYdQUae4", "img": "thumbs/07.jpg", "cta": "최저가 확인하기"}, {"no": "#06", "num": 6, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "미니 구강 세정기", "url": "https://link.coupang.com/a/hJ52d4Z2JM", "img": "thumbs/06.jpg", "cta": "최저가 확인하기"}, {"no": "#05", "num": 5, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "분리형 다용도 주방도구", "url": "https://link.coupang.com/a/hJn9bhhIk0", "img": "thumbs/05.jpg", "cta": "최저가 확인하기"}, {"no": "#04", "num": 4, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "폴더형 미니 디스크", "url": "https://link.coupang.com/a/hI81x4T18S", "img": "thumbs/04.jpg", "cta": "최저가 확인하기"}, {"no": "#03", "num": 3, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "미니 냉장고", "url": "https://link.coupang.com/a/hH3ND3djl6", "img": "thumbs/03.jpg", "cta": "최저가 확인하기"}, {"no": "#02", "num": 2, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "안경 세척기", "url": "https://link.coupang.com/a/hHkwANKVc4", "img": "thumbs/02.jpg", "cta": "최저가 확인하기"}, {"no": "#01", "num": 1, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "바닥 미끼 케이지", "url": "https://link.coupang.com/a/ixgqssrEYu", "img": "thumbs/01.jpg", "cta": "최저가 확인하기"}, {"no": "NEW 1", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "Apple 2026 애플워치 시리즈 12", "url": "https://link.coupang.com/a/ixiRKgw8aG", "img": "", "cta": "쿠팡에서 보기"}, {"no": "NEW 2", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "양반 곱창돌김, 25g, 2개", "url": "https://link.coupang.com/a/ixj6chneYm", "img": "", "cta": "쿠팡에서 보기"}, {"no": "NEW 3", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "미니 가습기 저소음 차량 사용 가능", "url": "https://link.coupang.com/a/ixkj65RAMS", "img": "", "cta": "쿠팡에서 보기"}, {"no": "NEW 4", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "서울우유 1급A우유, 2.3L, 1개", "url": "https://link.coupang.com/a/iOVXikyWWa", "img": "", "cta": "쿠팡에서 보기"}, {"no": "NEW 5", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "마이밀 뉴프로틴 60개", "url": "https://link.coupang.com/a/iOVoojR3pk", "img": "", "cta": "쿠팡에서 보기"}, {"no": "NEW 6", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "뉴케어 검은깨맛 60개", "url": "https://link.coupang.com/a/iOVMwGR3vM", "img": "", "cta": "쿠팡에서 보기"}, {"no": "TOSS 1", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "황금농 햇 부사사과, 중소과, 가정용, 5kg, 1개", "url": "https://toss.shopping/_m/hAs8H8Uz", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 2", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "서산 햇 양파, 국내산, 5kg, 1개", "url": "https://toss.shopping/_m/pUejAFwi", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 3", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "레이데이 마데카 재생크림, 40ml, 3개 | 토스쇼핑", "url": "https://toss.shopping/_m/VeV1LS2q", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 4", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "도브 바디워시 시어버터, 1L, 1개", "url": "https://toss.shopping/_m/94F3MT01", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 5", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "다모아 두피 브러쉬 마사지기, 1개 | 토스쇼핑", "url": "https://toss.shopping/_m/lXZmgdqD", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 6", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "패티 피규어 립밤, 바나나향, 2.5g, 3개", "url": "https://toss.shopping/_m/dNuLQFMf", "img": "", "cta": "토스특가 보기"}, {"no": "GIFT 1", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "여에스더 글루타치온", "url": "https://blog.naver.com/kje9999/224381442270", "img": "thumb-gift.jpg", "cta": "블로그 글 보기"}, {"no": "GIFT 2", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "정관장 에브리타임 소프트 60포 3개 세트", "url": "https://blog.naver.com/kje9999/224375706134", "img": "", "cta": "블로그 글 보기"}, {"no": "GIFT 3", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "2만원대 핸드워시 세트", "url": "https://blog.naver.com/kje9999/224388606555", "img": "", "cta": "블로그 글 보기"}, {"no": "GIFT 4", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "5만원 이하 참치 선물세트", "url": "https://blog.naver.com/kje9999/224388576158", "img": "", "cta": "블로그 글 보기"}, {"no": "GIFT 5", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "5만원 이하 클래식 추석 선물", "url": "https://blog.naver.com/kje9999/224388533194", "img": "", "cta": "블로그 글 보기"}, {"no": "GIFT 6", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "설로인 1++ 숙성한우 선물세트 솔직 후기 & 선택 가이드", "url": "https://blog.naver.com/kje9999/224373406309", "img": "", "cta": "블로그 글 보기"}, {"no": "BLOG 1", "num": 0, "cat": "blog", "catLabel": "브랜드 커넥트", "title": "데이비드 DP101 클럽", "url": "https://blog.naver.com/ai100ok_jyw/224373763686", "img": "", "cta": "리뷰 글 보기"}, {"no": "BLOG 2", "num": 0, "cat": "blog", "catLabel": "브랜드 커넥트", "title": "삼성 Neo QLED 189cm(75인치) TV", "url": "https://blog.naver.com/ai100ok/224380717621", "img": "", "cta": "리뷰 글 보기"}, {"no": "BLOG 3", "num": 0, "cat": "blog", "catLabel": "브랜드 커넥트", "title": "삼성 비스포크 AI 냉장고 4도어 902L", "url": "https://blog.naver.com/ai100ok/224373362670", "img": "", "cta": "리뷰 글 보기"}];
+const DATA = [{"no": "#51", "num": 51, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "한경희 복합식가습기 5L 가열식 데코서클", "url": "https://link.coupang.com/a/jF6FZXQlxI", "img": "thumbs/51.jpg", "cta": "최저가 확인하기"}, {"no": "#50", "num": 50, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "리브문 304 스테인리스 회전식 치즈 강판", "url": "https://link.coupang.com/a/jF27oyWCs0", "img": "thumbs/50.jpg", "cta": "최저가 확인하기"}, {"no": "#49", "num": 49, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "일회용 원터치 그릴 (일회용 직화그릴)", "url": "https://link.coupang.com/a/jCsEf8Thg4", "img": "thumbs/49.jpg", "cta": "최저가 확인하기"}, {"no": "#48", "num": 48, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "전자레인지 샌드위치 메이커", "url": "https://link.coupang.com/a/jw930sPM5c", "img": "thumbs/48.jpg", "cta": "최저가 확인하기"}, {"no": "#47", "num": 47, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "보풀제거기", "url": "https://link.coupang.com/a/jp0xd7EaCy", "img": "thumbs/47.jpg", "cta": "최저가 확인하기"}, {"no": "#46", "num": 46, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "욕실선반", "url": "https://link.coupang.com/a/jgmVWc19SS", "img": "thumbs/46.jpg", "cta": "최저가 확인하기"}, {"no": "#45", "num": 45, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "식기건조매트", "url": "https://link.coupang.com/a/jggFSVlsl2", "img": "thumbs/45.jpg", "cta": "최저가 확인하기"}, {"no": "#44", "num": 44, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "아이스 큐브", "url": "https://link.coupang.com/a/jehI6csXme", "img": "thumbs/44.jpg", "cta": "최저가 확인하기"}, {"no": "#43", "num": 43, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "초강력 커버 줄눈 마카 펜", "url": "https://link.coupang.com/a/jctvbHerUi", "img": "thumbs/43.jpg", "cta": "최저가 확인하기"}, {"no": "#42", "num": 42, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "휴대용 미니세탁기", "url": "https://link.coupang.com/a/iOmaP5EGPs", "img": "thumbs/42.jpg", "cta": "최저가 확인하기"}, {"no": "#41", "num": 41, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "키친아트 자동급수 보온포트", "url": "https://link.coupang.com/a/iOomYol7lI", "img": "thumbs/41.jpg", "cta": "최저가 확인하기"}, {"no": "#40", "num": 40, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "다기능 미니 밥솥", "url": "https://link.coupang.com/a/iOlT77noLQ", "img": "thumbs/40.jpg", "cta": "최저가 확인하기"}, {"no": "#39", "num": 39, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "수중 트레드밀", "url": "https://link.coupang.com/a/iOn4QuPuAS", "img": "thumbs/39.jpg", "cta": "최저가 확인하기"}, {"no": "#38", "num": 38, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "전기자전거", "url": "https://link.coupang.com/a/iFsRnPs9K0", "img": "thumbs/38.jpg", "cta": "최저가 확인하기"}, {"no": "#37", "num": 37, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "초소형 홈캠", "url": "https://link.coupang.com/a/iCJWhkXPtk", "img": "thumbs/37.jpg", "cta": "최저가 확인하기"}, {"no": "#36", "num": 36, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "USB 크리스마스 조명등", "url": "https://link.coupang.com/a/iCrF8Q80Si", "img": "thumbs/36.jpg", "cta": "최저가 확인하기"}, {"no": "#35", "num": 35, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "밀랍랩", "url": "https://link.coupang.com/a/iCRAawxPxI", "img": "thumbs/35.jpg", "cta": "최저가 확인하기"}, {"no": "#34", "num": 34, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "토네이도 화로대", "url": "https://link.coupang.com/a/izeQYqiXrE", "img": "thumbs/34.jpg", "cta": "최저가 확인하기"}, {"no": "#33", "num": 33, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "골전도 카메라 이어폰", "url": "https://link.coupang.com/a/iE5MQbfvae", "img": "thumbs/33.jpg", "cta": "최저가 확인하기"}, {"no": "#32", "num": 32, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "세탁세제 컵 거치대", "url": "https://link.coupang.com/a/ir4Qdr35cO", "img": "thumbs/32.jpg", "cta": "최저가 확인하기"}, {"no": "#31", "num": 31, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "실리콘 랩", "url": "https://link.coupang.com/a/ilBYvxaFOe", "img": "thumbs/31.jpg", "cta": "최저가 확인하기"}, {"no": "#30", "num": 30, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "MC2 에어쿠션 이어폰", "url": "https://link.coupang.com/a/ilJaEO1C5Q", "img": "thumbs/30.jpg", "cta": "최저가 확인하기"}, {"no": "#29", "num": 29, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "샤크 무선청소기", "url": "https://link.coupang.com/a/iic2rp8a8i", "img": "thumbs/29.jpg", "cta": "최저가 확인하기"}, {"no": "#28", "num": 28, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "여행용 에어베개", "url": "https://link.coupang.com/a/ixdKI27UJg", "img": "thumbs/28.jpg", "cta": "최저가 확인하기"}, {"no": "#27", "num": 27, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "욕실 곰팡이 제거제", "url": "https://link.coupang.com/a/ilNhgoIL6q", "img": "thumbs/27.jpg", "cta": "최저가 확인하기"}, {"no": "#26", "num": 26, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "노우즈 팩", "url": "https://link.coupang.com/a/isHVZdq0JM", "img": "thumbs/26.jpg", "cta": "최저가 확인하기"}, {"no": "#25", "num": 25, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "강아지 배변판", "url": "https://link.coupang.com/a/isCMhDXENU", "img": "thumbs/25.jpg", "cta": "최저가 확인하기"}, {"no": "#24", "num": 24, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "SIAX FOLD BUDS 클립형 접이식 블루투스 이어폰", "url": "https://link.coupang.com/a/ilyyLL3xts", "img": "thumbs/24.jpg", "cta": "최저가 확인하기"}, {"no": "#23", "num": 23, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "한성Y감자칼 (10개들이)", "url": "https://link.coupang.com/a/ilx4aGNfgW", "img": "thumbs/23.jpg", "cta": "최저가 확인하기"}, {"no": "#22", "num": 22, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "7-in-1 핸드폰 청소키트", "url": "https://link.coupang.com/a/h9XhVnzG6m", "img": "thumbs/22.jpg", "cta": "최저가 확인하기"}, {"no": "#21", "num": 21, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "MOVA 자전 지구본", "url": "https://link.coupang.com/a/h9WDOc8pnE", "img": "thumbs/21.jpg", "cta": "최저가 확인하기"}, {"no": "#20", "num": 20, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "일본 아케보노 자동배수 쌀 세척볼", "url": "https://link.coupang.com/a/h9Vs73TizQ", "img": "thumbs/20.jpg", "cta": "최저가 확인하기"}, {"no": "#19", "num": 19, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "차코랩 텀블러", "url": "https://link.coupang.com/a/h1Uctt3YR2", "img": "thumbs/19.jpg", "cta": "최저가 확인하기"}, {"no": "#18", "num": 18, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "컨테이너 가스버너", "url": "https://link.coupang.com/a/h1wh6LktYy", "img": "thumbs/18.jpg", "cta": "최저가 확인하기"}, {"no": "#17", "num": 17, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "파티션 발난로", "url": "https://link.coupang.com/a/h1w5FkRjzM", "img": "thumbs/17.jpg", "cta": "최저가 확인하기"}, {"no": "#16", "num": 16, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "마사지건", "url": "https://link.coupang.com/a/h1qBuMQEUu", "img": "thumbs/16.jpg", "cta": "최저가 확인하기"}, {"no": "#15", "num": 15, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "치약짜개", "url": "https://link.coupang.com/a/h1lgWA80ke", "img": "thumbs/15.jpg", "cta": "최저가 확인하기"}, {"no": "#14", "num": 14, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "빈백 소파침대", "url": "https://link.coupang.com/a/hZ6Jg2zL9o", "img": "thumbs/14.jpg", "cta": "최저가 확인하기"}, {"no": "#13", "num": 13, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "에어 다리미", "url": "https://link.coupang.com/a/hK9LawXmH6", "img": "thumbs/13.jpg", "cta": "최저가 확인하기"}, {"no": "#12", "num": 12, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "아이언맨 헬멧", "url": "https://link.coupang.com/a/iv0ZpaqkI8", "img": "thumbs/12.jpg", "cta": "최저가 확인하기"}, {"no": "#11", "num": 11, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "자동차 와이퍼 자동 리프터", "url": "https://link.coupang.com/a/iv1Mo9bVvM", "img": "thumbs/11.jpg", "cta": "최저가 확인하기"}, {"no": "#10", "num": 10, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "초강력 네오디뮴 낚시 자석", "url": "https://link.coupang.com/a/hKNpUGp9uS", "img": "thumbs/10.jpg", "cta": "최저가 확인하기"}, {"no": "#09", "num": 9, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "기타 코드 연습기", "url": "https://link.coupang.com/a/hKeA30hKWO", "img": "thumbs/09.jpg", "cta": "최저가 확인하기"}, {"no": "#08", "num": 8, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "안경 걸이 자석 홀더", "url": "https://link.coupang.com/a/hK7bLSlXtB", "img": "thumbs/08.jpg", "cta": "최저가 확인하기"}, {"no": "#07", "num": 7, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "삼성 오디세이 커브드 게이밍 모니터", "url": "https://link.coupang.com/a/ivZYdQUae4", "img": "thumbs/07.jpg", "cta": "최저가 확인하기"}, {"no": "#06", "num": 6, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "미니 구강 세정기", "url": "https://link.coupang.com/a/hJ52d4Z2JM", "img": "thumbs/06.jpg", "cta": "최저가 확인하기"}, {"no": "#05", "num": 5, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "분리형 다용도 주방도구", "url": "https://link.coupang.com/a/hJn9bhhIk0", "img": "thumbs/05.jpg", "cta": "최저가 확인하기"}, {"no": "#04", "num": 4, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "폴더형 미니 디스크", "url": "https://link.coupang.com/a/hI81x4T18S", "img": "thumbs/04.jpg", "cta": "최저가 확인하기"}, {"no": "#03", "num": 3, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "미니 냉장고", "url": "https://link.coupang.com/a/hH3ND3djl6", "img": "thumbs/03.jpg", "cta": "최저가 확인하기"}, {"no": "#02", "num": 2, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "안경 세척기", "url": "https://link.coupang.com/a/hHkwANKVc4", "img": "thumbs/02.jpg", "cta": "최저가 확인하기"}, {"no": "#01", "num": 1, "cat": "shorts", "catLabel": "쇼츠 번호템", "title": "바닥 미끼 케이지", "url": "https://link.coupang.com/a/ixgqssrEYu", "img": "thumbs/01.jpg", "cta": "최저가 확인하기"}, {"no": "NEW 1", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "센카 퍼펙트 휩 프레시 클렌징 폼", "url": "https://link.coupang.com/a/jIdrsz4XGS", "img": "thumbs/new1.jpg", "cta": "특가 확인", "price": "17,900원", "hook": "세안 끝나고 당김 싹! 푹신한 거품의 정체", "rocket": true, "spot": true}, {"no": "NEW 2", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "가그린 제로 구강청결제", "url": "https://link.coupang.com/a/jIdrsCJW2e", "img": "thumbs/new2.jpg", "cta": "특가 확인", "price": "14,100원", "hook": "양치해도 남는 입 냄새? 30초 헹굼으로 끝", "rocket": true, "spot": true}, {"no": "NEW 3", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "코멧 홈 누빔 매트리스 패드", "url": "https://link.coupang.com/a/jIdrsGwz00", "img": "thumbs/new3.jpg", "cta": "특가 확인", "price": "9,890원", "hook": "9,890원으로 겨울 침대가 포근해지는 방법", "rocket": true, "spot": true}, {"no": "NEW 4", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "서울우유 1급A우유, 2.3L, 1개", "url": "https://link.coupang.com/a/iOVXikyWWa", "img": "", "cta": "쿠팡에서 보기"}, {"no": "NEW 5", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "마이밀 뉴프로틴 60개", "url": "https://link.coupang.com/a/iOVoojR3pk", "img": "", "cta": "쿠팡에서 보기"}, {"no": "NEW 6", "num": 0, "cat": "deal", "catLabel": "쿠팡 이달의 신상", "title": "뉴케어 검은깨맛 60개", "url": "https://link.coupang.com/a/iOVMwGR3vM", "img": "", "cta": "쿠팡에서 보기"}, {"no": "TOSS 1", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "황금농 햇 부사사과, 중소과, 가정용, 5kg, 1개", "url": "https://toss.shopping/_m/hAs8H8Uz", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 2", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "서산 햇 양파, 국내산, 5kg, 1개", "url": "https://toss.shopping/_m/pUejAFwi", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 3", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "레이데이 마데카 재생크림, 40ml, 3개 | 토스쇼핑", "url": "https://toss.shopping/_m/VeV1LS2q", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 4", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "도브 바디워시 시어버터, 1L, 1개", "url": "https://toss.shopping/_m/94F3MT01", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 5", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "다모아 두피 브러쉬 마사지기, 1개 | 토스쇼핑", "url": "https://toss.shopping/_m/lXZmgdqD", "img": "", "cta": "토스특가 보기"}, {"no": "TOSS 6", "num": 0, "cat": "deal", "catLabel": "토스쇼핑 특가", "title": "패티 피규어 립밤, 바나나향, 2.5g, 3개", "url": "https://toss.shopping/_m/dNuLQFMf", "img": "", "cta": "토스특가 보기"}, {"no": "GIFT 1", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "여에스더 글루타치온", "url": "https://blog.naver.com/kje9999/224381442270", "img": "thumb-gift.jpg", "cta": "블로그 글 보기"}, {"no": "GIFT 2", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "정관장 에브리타임 소프트 60포 3개 세트", "url": "https://blog.naver.com/kje9999/224375706134", "img": "", "cta": "블로그 글 보기"}, {"no": "GIFT 3", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "2만원대 핸드워시 세트", "url": "https://blog.naver.com/kje9999/224388606555", "img": "", "cta": "블로그 글 보기"}, {"no": "GIFT 4", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "5만원 이하 참치 선물세트", "url": "https://blog.naver.com/kje9999/224388576158", "img": "", "cta": "블로그 글 보기"}, {"no": "GIFT 5", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "5만원 이하 클래식 추석 선물", "url": "https://blog.naver.com/kje9999/224388533194", "img": "", "cta": "블로그 글 보기"}, {"no": "GIFT 6", "num": 0, "cat": "blog", "catLabel": "선물 릴레이 · 블로그", "title": "설로인 1++ 숙성한우 선물세트 솔직 후기 & 선택 가이드", "url": "https://blog.naver.com/kje9999/224373406309", "img": "", "cta": "블로그 글 보기"}, {"no": "BLOG 1", "num": 0, "cat": "blog", "catLabel": "브랜드 커넥트", "title": "데이비드 DP101 클럽", "url": "https://blog.naver.com/ai100ok_jyw/224373763686", "img": "", "cta": "리뷰 글 보기"}, {"no": "BLOG 2", "num": 0, "cat": "blog", "catLabel": "브랜드 커넥트", "title": "삼성 Neo QLED 189cm(75인치) TV", "url": "https://blog.naver.com/ai100ok/224380717621", "img": "", "cta": "리뷰 글 보기"}, {"no": "BLOG 3", "num": 0, "cat": "blog", "catLabel": "브랜드 커넥트", "title": "삼성 비스포크 AI 냉장고 4도어 902L", "url": "https://blog.naver.com/ai100ok/224373362670", "img": "", "cta": "리뷰 글 보기"}];
 
 const listEl = document.getElementById('list');
 const emptyEl = document.getElementById('emptyState');
 const countEl = document.getElementById('countText');
 const searchEl = document.getElementById('searchInput');
 const clearBtn = document.getElementById('clearBtn');
+const spotlightEl = document.getElementById('spotlight');
+const spotGridEl = document.getElementById('spotGrid');
+const dealBannerEl = document.getElementById('dealBanner');
 const tabs = document.querySelectorAll('.tab');
 
 let currentCat = 'all';
+
+const SPOT_ITEMS = DATA.filter(item => item.spot);
+
+function thumbHtml(item) {
+  if (item.img) {
+    return `<img class="thumb" src="${item.img}" alt="${item.title}" loading="lazy">`;
+  }
+  let cls = 'shorts';
+  let label = item.no;
+  if (item.catLabel.includes('신상')) { cls = 'new'; }
+  else if (item.catLabel.includes('토스')) { cls = 'toss'; }
+  else if (item.catLabel.includes('선물')) { cls = 'gift'; label = '🎁'; }
+  else if (item.catLabel.includes('커넥트')) { cls = 'blog'; label = '📝'; }
+  return `<div class="thumb-ph ${cls}" aria-hidden="true">${label}</div>`;
+}
+
+function badgeCls(item) {
+  if (item.catLabel.includes('신상')) return 'b-new';
+  if (item.catLabel.includes('토스')) return 'b-toss';
+  if (item.cat === 'blog') return 'b-blog';
+  return '';
+}
+
+function cardCls(item) {
+  if (item.catLabel.includes('신상')) return 'deal-new';
+  if (item.catLabel.includes('토스')) return 'deal-toss';
+  return '';
+}
+
+function subHtml(item) {
+  if (item.hook) {
+    const price = item.price ? `<span class="price-tag">${item.price}</span>` : '';
+    return `<div class="sub hook">${item.hook}${price}</div>`;
+  }
+  if (item.catLabel.includes('토스')) {
+    return `<div class="sub toss-sub">⏰ 매일 00:00 · 08:00 하루특가 오픈</div>`;
+  }
+  return '';
+}
+
+function flagHtml(item) {
+  return item.rocket ? '<span class="deal-flag">🚀 로켓배송</span>' : '';
+}
+
+function renderSpotlight() {
+  spotGridEl.innerHTML = SPOT_ITEMS.map(item => `
+    <a class="spot-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+      <div class="spot-media">
+        <img src="${item.img}" alt="${item.title}" loading="eager">
+        <span class="spot-rank">${item.no}</span>
+        ${item.rocket ? '<span class="spot-rocket">🚀 로켓배송</span>' : ''}
+      </div>
+      <div class="spot-body">
+        <div class="spot-title">${item.title}</div>
+        <div class="spot-hook">${item.hook || ''}</div>
+        <div class="spot-bottom">
+          <span class="spot-price">${item.price || ''}</span>
+          <span class="spot-cta">지금 특가 확인 →</span>
+        </div>
+      </div>
+    </a>
+  `).join('');
+}
 
 function render() {
   const q = searchEl.value.trim().toLowerCase();
   const qNum = q.replace('#', '');
   clearBtn.style.display = q ? 'inline-block' : 'none';
+
+  const showSpot = (currentCat === 'all' || currentCat === 'deal') && !q;
+  spotlightEl.style.display = showSpot ? 'block' : 'none';
+  dealBannerEl.style.display = currentCat === 'deal' ? 'flex' : 'none';
 
   const filtered = DATA.filter(item => {
     const catOk = currentCat === 'all' || item.cat === currentCat;
@@ -277,18 +628,18 @@ function render() {
   }
   emptyEl.style.display = 'none';
   listEl.innerHTML = filtered.map(item => `
-    <a class="card" href="${item.url}" target="_blank" rel="noopener noreferrer">
-      ${item.img
-        ? `<img class="thumb" src="${item.img}" alt="${item.title}" loading="lazy">`
-        : `<div class="thumb-ph">${item.no}</div>`}
+    <a class="card ${cardCls(item)}" href="${item.url}" target="_blank" rel="noopener noreferrer">
+      ${thumbHtml(item)}
       <div class="meta">
         <div class="meta-top">
-          <span class="badge-no">${item.no}</span>
+          <span class="badge-no ${badgeCls(item)}">${item.no}</span>
           <span class="badge-cat">${item.catLabel}</span>
+          ${flagHtml(item)}
         </div>
         <div class="title">${item.title}</div>
+        ${subHtml(item)}
       </div>
-      <div class="cta">${item.cta} →</div>
+      <span class="cta-btn">${item.cta} →</span>
     </a>
   `).join('');
 }
@@ -302,6 +653,7 @@ tabs.forEach(t => t.addEventListener('click', () => {
 
 searchEl.addEventListener('input', render);
 clearBtn.addEventListener('click', () => { searchEl.value = ''; render(); searchEl.focus(); });
+renderSpotlight();
 render();
 </script>
 </body>
