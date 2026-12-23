@@ -389,7 +389,7 @@
   <section class="controls">
     <div class="search-box">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="q" type="search" placeholder="영상 번호(#28, #27)나 도시·호텔명 검색 (예: 취리히, 후쿠오카, 콘월)">
+      <input id="q" type="search" placeholder="영상 번호(#29, #28)나 도시·호텔명 검색 (예: 취리히, 후쿠오카, 콘월)">
     </div>
     <div class="tabs" id="tabs">
       <button class="tab active" data-cat="all">전체 큐레이션</button>
@@ -401,9 +401,10 @@
 
   <div class="section-head">
     <h2>CH. 02 · 이번 주 추천 스팟</h2>
-    <span class="count-note" id="countNote">5개 표시 중</span>
+    <span class="count-note" id="countNote">31개 표시 중</span>
   </div>
   <section class="grid" id="grid"></section>
+  <p style="margin:14px 2px 0;font-size:11.5px;color:var(--muted);">이 페이지의 일부 링크는 제휴 마케팅 링크로, 예약·구매 시 일정액의 수수료를 제공받을 수 있습니다.</p>
 
   <section class="partner-box">
     <div class="ch-label">CH. 03 · PARTNERSHIP &amp; MEDIA KIT</div>
@@ -432,6 +433,18 @@ const SPOTS = [
     blogUrl: "https://blog.naver.com/gusdns/224520273924",
     bookUrl: "https://blog.naver.com/gusdns/224520273924",
     bookLabel: "코스 · 숙소 보기"
+  },
+  {
+    no: "#29",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 숙소 · 워터파크",
+    title: "소노벨 청송",
+    desc: "워터파크를 함께 즐길 수 있는 청송의 숙소. 국내여행·워터파크 태그로 소개된 쿠팡 최저가 예약 링크입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/jeVF7sItxY",
+    bookLabel: "상품 보기"
   },
   {
     no: "#28",
@@ -471,6 +484,306 @@ const SPOTS = [
     bookLabel: "객실 요금 확인"
   },
   {
+    no: "#25",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "[오만과편견] · 영국 라이",
+    title: "더 룩아웃 라이 (Hilders Cliff, Rye, England)",
+    desc: "영화 《오만과 편견》을 보고 떠나는 영국 라이 여행숙소. Hilders Cliff에 자리한 더 룩아웃 라이를 마이리얼트립에서 확인할 수 있습니다.",
+    img: "spot-europe.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://myrealt.rip/13Dik54",
+    bookLabel: "숙소 요금 확인"
+  },
+  {
+    no: "#24",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "[도깨비] · 캐나다 퀘벡",
+    title: "오텔 르 본 앙탕트 (Hôtel Le Bonne Entente)",
+    desc: "드라마 《도깨비》를 보고 떠나는 퀘벡 여행숙소. 오텔 르 본 앙탕트를 쿠팡 링크로 연결했습니다.",
+    img: "spot-europe.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iN0cAp0CyW",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#23",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "[퍼펙트 데이즈] · 일본 도쿄 시부야",
+    title: "호텔 선로드 시부야",
+    desc: "영화 《퍼펙트 데이즈》를 보고 떠나는 도쿄 여행 숙소. 시부야의 호텔 선로드 시부야를 쿠팡 링크로 연결했습니다.",
+    img: "spot-fukuoka.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iNZlHHCC60",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#22",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "런던 · 노팅힐 인근 가성비 호텔",
+    title: "NOX Lancaster Gate hotel",
+    desc: "런던 노팅힐과 가깝고 가성비 좋은 호텔로 소개된 NOX Lancaster Gate. 쿠팡 숙소 링크로 연결합니다.",
+    img: "spot-europe.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iNVTmkRRds",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#21",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "[라따뚜이] · 프랑스 파리",
+    title: "호텔 야크 파리 클리시 (Hotel Yac Paris Clichy)",
+    desc: "영화 《라따뚜이》의 흔적을 찾아 떠나는 파리 여행숙소. 파리 클리시의 호텔 야크 파리를 쿠팡 링크로 연결했습니다.",
+    img: "spot-europe.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iNUSnZviea",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#20",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "[러브 빌리지 시즌3] 배경지 근처 · 후지 카와구치코",
+    title: "후지 카와구치코 온센 라쿠유",
+    desc: "《러브 빌리지 시즌3》 배경지 근처의 후지 카와구치코 온천 숙소. 온천여행·가족여행으로 소개된 쿠팡 링크로 연결합니다.",
+    img: "spot-fukuoka.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iNT0ONctOK",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#19",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "일본 유후인 · 대표 료칸",
+    title: "유후인 료칸 노기쿠",
+    desc: "한국인이 많이 찾는 유후인 대표 료칸. 온천여행·가족여행 숙소로 소개된 쿠팡 링크입니다.",
+    img: "spot-fukuoka.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iNN1gOuUEK",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#18",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 · 횡성 워터파크",
+    title: "웰리힐리 워터파크 (횡성)",
+    desc: "횡성의 웰리힐리 워터파크. 워터파크·국내여행 태그로 소개된 쿠팡 링크입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iNKxwu9XO0",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#17",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "일본 후쿠오카 · 온천 호텔",
+    title: "후쿠오카 도미인 하카타 기온",
+    desc: "한국인이 많이 찾는 후쿠오카의 온천 호텔. 하카타 기온의 도미인 호텔을 쿠팡 링크로 연결합니다.",
+    img: "spot-fukuoka.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iKyXy8jBS0",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#16",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 · 원주 워터파크",
+    title: "오크밸리 워터파크 (원주)",
+    desc: "원주의 오크밸리 워터파크. 워터파크·국내여행 태그로 소개된 쿠팡 링크입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iJ2xw06ADI",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#15",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 · 워터월드 이용권",
+    title: "하이원리조트 워터월드 이용권",
+    desc: "하이원리조트 워터월드 이용권. 워터파크·국내여행 태그로 소개된 쿠팡 링크입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iJ1zOeoJ9E",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#14",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 · 오션월드",
+    title: "비발디파크 오션월드",
+    desc: "비발디파크 오션월드. 오션월드 최저가 예약 링크로 소개된 쿠팡 상품입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iITw6QsUou",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#13",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "인천 영종도 · 성인 전용 부티크 호텔",
+    title: "파라다이스시티 아트파라디소 (영종도)",
+    desc: "인천 영종도의 성인 전용 부티크 호텔. 500여 점의 예술품과 씨메르를 함께 즐길 수 있으며 2년 연속 미쉐린 1키를 받았습니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iHJyRk9NsW",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#12",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "서울 강남 · 도심 속 료칸",
+    title: "도미인 서울 강남",
+    desc: "서울 도심에서 일본 료칸 감성을 즐기는 도미인 서울 강남. 서울도심 료칸 태그로 소개된 쿠팡 링크입니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iqZwCz5uIS",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#11",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 · 도고 유황온천",
+    title: "파라다이스 스파 도고",
+    desc: "도고 캐빈에서 하룻밤 자면 온천이 기다리는 곳. 유황온천수 노천탕과 겨울캠핑으로 소개된 쿠팡 링크입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iq1ztMDYn6",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#10",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 · 제천 노천스파",
+    title: "포레스트 리솜 (제천)",
+    desc: "제천의 포레스트 리솜. 겨울 성수기 전에 미리 저장해 두라는 노천스파·인피니티풀 숙소로 소개된 쿠팡 링크입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iYbWhBEj3Q",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#9",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 · 덕산온천",
+    title: "스플라스 리솜 (덕산)",
+    desc: "뻔한 워터파크 대신 온천까지 되는 곳. 덕산온천수 야외노천탕으로 소개된 쿠팡 링크입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iqqHQevgrY",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#8",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "강원 양양 · 설악산자락",
+    title: "설해원 (양양)",
+    desc: "설악산 자락의 설해원. 객실 전용 테라스 풀이 있는 리조트로, 스테이폴리오 프로모션 페이지로 연결합니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://www.stayfolio.com/promotions",
+    bookLabel: "프로모션 보기"
+  },
+  {
+    no: "#7",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "강원 강릉 · 동해일출 오션뷰",
+    title: "동해일출 강릉 컨피네스 오션 스위트",
+    desc: "동해일출과 오션뷰를 내세운 강릉의 컨피네스 오션 스위트. 마이리얼트립 숙소 링크로 연결합니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://myrealt.rip/z2FLac",
+    bookLabel: "숙소 요금 확인"
+  },
+  {
+    no: "#6",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "싱가포르 · 디즈니 크루즈",
+    title: "싱가포르 디즈니 크루즈",
+    desc: "싱가포르에서 떠나는 디즈니 어드벤처 크루즈. 미리 예약하면 할인받을 수 있다고 안내된 마이리얼트립 상품입니다.",
+    img: "spot-fukuoka.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://myrealt.rip/z03A84",
+    bookLabel: "크루즈 상세 보기"
+  },
+  {
+    no: "#5",
+    cat: "golf",
+    catLabel: "골프·온천",
+    sub: "국내여행 · 덕구온천",
+    title: "덕구온천호텔 (울진)",
+    desc: "울진의 덕구온천호텔. 온천여행 숙소로 소개된 쿠팡 링크입니다.",
+    img: "spot-golf.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/idx1EfwX4m",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#4",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "경주여행 · 소노캄 경주",
+    title: "소노캄 경주",
+    desc: "경주여행 숙소로 소개된 소노캄 경주. 쿠팡 링크로 연결합니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iav7NnumYK",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#3",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "힐링여행 · 자은도",
+    title: "라마다 프라자 자은도",
+    desc: "섬이 통째로 리조트인 자은도의 라마다 프라자. 힐링여행 숙소로 소개된 쿠팡 링크입니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iau5BTspgW",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#2",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "인천 영종도 · 인천공항 근처",
+    title: "네스트 호텔 (인천)",
+    desc: "인천공항 근처 숨은 안식처로 소개된 네스트 호텔. 영종도 태그가 붙은 쿠팡 링크입니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/iarUP0OXsa",
+    bookLabel: "상품 보기"
+  },
+  {
+    no: "#1",
+    cat: "stay",
+    catLabel: "프리미엄 스테이",
+    sub: "여수여행 · 동양의 나폴리",
+    title: "라테라스 호텔&리조트 (여수)",
+    desc: "‘동양의 나폴리’ 여수의 대표 리조트. 여수여행 숙소로 소개된 쿠팡 링크입니다.",
+    img: "spot-stay.jpg",
+    blogUrl: "https://ohmmaya.com",
+    bookUrl: "https://link.coupang.com/a/h4NWHAwoI8",
+    bookLabel: "상품 보기"
+  },
+  {
     no: "#GOLF",
     cat: "golf",
     catLabel: "골프·온천",
@@ -499,7 +812,7 @@ function render() {
   });
   countNote.textContent = `${list.length}개 표시 중`;
   if (!list.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">일치하는 여행지가 없어요. 번호(#28, #27)나 도시 이름으로 다시 검색해 보세요.</div>`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">일치하는 여행지가 없어요. 번호(#29, #28)나 도시 이름으로 다시 검색해 보세요.</div>`;
     return;
   }
   grid.innerHTML = list.map(s => `
