@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ppe2lm · K-Drama &amp; Movie Spots</title>
+<meta name="description" content="Real filming locations, transit routes and verified stays for K-dramas and films — with Agoda promo codes. English-first K-content travel guide by @ppe2lm.">
 <style>
   :root {
     --bg: #101216;
@@ -56,12 +57,23 @@
   }
   .hero h1 em { font-style: italic; color: var(--accent); }
   .hero p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; max-width: 620px; }
-  .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .chip {
     padding: 7px 13px; border-radius: 999px; font-size: 12.5px;
     background: var(--surface); border: 1px solid var(--line);
   }
   .chip strong { color: var(--accent); margin-right: 4px; }
+  .chip-soon { color: var(--muted); border-style: dashed; }
+  .chip-soon strong { color: var(--muted); }
+  .codes {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 4px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  .codes .code-tag { color: var(--ink); font-weight: 700; }
+  .codes b { color: var(--accent); font-weight: 700; letter-spacing: .3px; }
+  .codes .code-note { flex-basis: 100%; font-size: 11.5px; opacity: .85; }
   .controls {
     background: var(--surface); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 14px; margin-bottom: 20px;
@@ -100,24 +112,35 @@
     border: 1px solid var(--accent); font-size: 11.5px; font-weight: 700;
     padding: 3px 9px; border-radius: 999px;
   }
+  .code-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--accent); color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: .3px;
+    padding: 3px 9px; border-radius: 999px;
+  }
   .body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
   .sub { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
-  .title { font-size: 17px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; }
+  .title { font-size: 17px; font-weight: 700; margin: 0 0 6px; line-height: 1.35; }
+  .kr { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
   .desc { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; flex: 1; }
+  .stay-line { font-size: 12.5px; color: var(--muted); margin: -4px 0 12px; }
+  .stay-line b { color: var(--ink); font-weight: 600; }
+  .meta { font-size: 12px; color: var(--accent); font-weight: 600; margin: -6px 0 12px; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .promo { margin-top: 9px; font-size: 12px; line-height: 1.5; color: var(--muted); }
   .promo b { color: var(--accent); font-weight: 700; letter-spacing: .3px; }
   .btn {
     flex: 1; min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
     border-radius: 10px; font-size: 13px; font-weight: 600; padding: 0 12px;
+    text-align: center;
   }
   .btn-ghost { background: var(--surface-2); border: 1px solid var(--line); }
   .btn-accent { background: var(--accent); color: #fff; }
-  .feedback {
-    margin-top: 24px; padding: 16px; border-radius: var(--radius);
-    background: var(--surface); border: 1px dashed var(--line);
-  }
-  .feedback p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 28px 0; font-size: 14px; }
+  .foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .foot p { margin: 0 0 8px; }
+  .foot b { color: var(--accent); }
+  .foot .fine { font-size: 11.5px; opacity: .8; }
 </style>
 </head>
 <body>
@@ -130,17 +153,23 @@
   <section class="hero">
     <div class="hero-kicker">YOUTUBE @PPE2LM · K-CONTENT &amp; FILM TRAVEL</div>
     <h1>Saw it in a <em>K-Drama</em>?<br>Go there for real.</h1>
-    <p>Filming locations, real transit routes, and curated stays from the shorts — built for global viewers without mixing Korean-only links.</p>
+    <p>Filming locations, real transit routes, and a stay we picked next to the scenes — made for global viewers. Every stay link is checked, and each one comes with an Agoda promo code.</p>
     <div class="social-row">
-      <a class="chip" href="https://www.youtube.com/@ppe2lm" target="_blank" rel="noopener noreferrer"><strong>YT</strong> @ppe2lm (98 videos)</a>
-      <a class="chip" href="https://tempick.biz/ppe2lm" target="_blank" rel="noopener noreferrer"><strong>IG/Threads</strong> Global SNS</a>
+      <a class="chip" href="https://www.youtube.com/@ppe2lm" target="_blank" rel="noopener noreferrer"><strong>YT</strong> @ppe2lm · K-Drama &amp; Movie Travel</a>
+      <span class="chip chip-soon"><strong>IG · Threads</strong> Global accounts · coming soon</span>
+    </div>
+    <div class="codes">
+      <span class="code-tag">🏷️ Agoda promo codes</span>
+      <span><b>LP12AGD1</b> · 12% off overseas hotels</span>
+      <span><b>LPAGDKR10</b> · 5% off hotels in Korea</span>
+      <span class="code-note">Stays through Jun 30, 2027 · enter the code in the “Promo code” box at Agoda checkout</span>
     </div>
   </section>
 
   <section class="controls">
     <div class="search-box">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E85D4A" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="q" type="search" placeholder="Search show, city, or spot (e.g. Fukuoka, Zurich, Goblin)">
+      <input id="q" type="search" placeholder="Search show, city, hotel or spot (e.g. Fukuoka, Zurich, Goblin)">
     </div>
     <div class="tabs" id="tabs">
       <button class="tab active" data-cat="all">All Spots</button>
@@ -151,10 +180,16 @@
   </section>
 
   <section class="grid" id="grid"></section>
+
+  <footer class="foot">
+    <p>Planning a trip around a K-drama or a film? Open <b>Featured Stays</b> for the hotel we chose next to each filming spot.</p>
+    <p>Agoda promo codes: <b>LP12AGD1</b> (12% off overseas hotels) and <b>LPAGDKR10</b> (5% off hotels in Korea) — stays through Jun 30, 2027.</p>
+    <p class="fine">Some links are affiliate links — your price stays the same. Routes, hours and prices were checked when each episode was made (December 2026) and may change. This guide is not affiliated with Netflix or the studios.</p>
+  </footer>
 </div>
 
 <script>
-const ITEMS = [
+const SPOTS = [
   {
     tag: "EP.06 · SERIES",
     cat: "kdrama",
@@ -164,7 +199,10 @@ const ITEMS = [
     img: "ep06-ginkgo.jpg",
     yt: "https://www.youtube.com/@ppe2lm/shorts",
     book: "https://3ha.in/r/1175963",
-    promo: "LPAGDKR10", promoNote: "Agoda code · 5% off Korea hotels · stays through Jun 30, 2027"
+    bookLabel: "Book Stay on Agoda",
+    stay: "Cheongju Jeonggam Hotel (청주 정감호텔) · Agoda 8.8",
+    promo: "LPAGDKR10",
+    promoNote: "5% off hotels in Korea · stays through Jun 30, 2027"
   },
   {
     tag: "EP.05 · SERIES",
@@ -173,9 +211,12 @@ const ITEMS = [
     title: "Tapgol Park & the Real Squid Game Seoul Route",
     desc: "The real Seoul streets behind Netflix's Squid Game — Tapgol Park (the Season 2 bread-or-lottery scene): Incheon Airport → AREX Express to Seoul Station (43 min, ₩13,000) → Line 1, 3 stops to Jongno 3-ga, Exit 1 → 5-min walk. Free entry; 09:00–18:00, winter to 17:00. Plus Daerim Plaza (Line 5 one stop to Euljiro 4-ga, Exit 1) and Jonggak Station. The Daejeon game sets are gone — no set tours.",
     img: "ep05-tapgol.jpg",
-    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    yt: "https://www.youtube.com/shorts/EgYUDYbcBGk",
     book: "https://3ha.in/r/1173545",
-    promo: "LPAGDKR10", promoNote: "Agoda code · 5% off Korea hotels · stays through Jun 30, 2027"
+    bookLabel: "Book Stay on Agoda",
+    stay: "Nine Tree by Parnas Seoul Insadong (나인트리 서울 인사동) · Agoda 8.9",
+    promo: "LPAGDKR10",
+    promoNote: "5% off hotels in Korea · stays through Jun 30, 2027"
   },
   {
     tag: "EP.04 · FILM",
@@ -184,9 +225,12 @@ const ITEMS = [
     title: "Bukahyeon-dong Stairs & the Real Seoul Route",
     desc: "The real staircase behind Oscar-winning Parasite — Incheon Airport → AREX Express to Seoul Station (43 min, ₩13,000) → Lines 1 + 2 to Chungjeongno, Exit 6 (2 stops) → 10-min walk. Free public stairs; the old corner shop closed in 2025. Plus the Jahamun Tunnel stairs and Sky Pizza.",
     img: "ep04-parasite.jpg",
-    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    yt: "https://www.youtube.com/shorts/huiS07EDyjE",
     book: "https://3ha.in/r/1173554",
-    promo: "LPAGDKR10", promoNote: "Agoda code · 5% off Korea hotels · stays through Jun 30, 2027"
+    bookLabel: "Book Stay on Agoda",
+    stay: "Shilla Stay Seodaemun Seoul Station (신라스테이 서대문) · Agoda 8.5",
+    promo: "LPAGDKR10",
+    promoNote: "5% off hotels in Korea · stays through Jun 30, 2027"
   },
   {
     tag: "EP.03 · SERIES",
@@ -195,9 +239,12 @@ const ITEMS = [
     title: "Civita di Bagnoregio & the Real Rome Route",
     desc: "The hilltop village behind Can This Love Be Translated? — Leonardo Express from Rome Fiumicino to Termini (32 min, €14), regional train to Orvieto (~1.5 h), Cotral bus to Bagnoregio (~40 min, no Sundays), then a 15-min walk and a €5 footbridge.",
     img: "ep03-civita.jpg",
-    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    yt: "https://www.youtube.com/shorts/OdfznmcotdA",
     book: "https://3ha.in/r/1173562",
-    promo: "LP12AGD1", promoNote: "Agoda code · 12% off overseas hotels · stays through Jun 30, 2027"
+    bookLabel: "Book Stay on Agoda",
+    stay: "Gioberti Hotel, Rome (지오베르티 호텔) · Agoda 8.2",
+    promo: "LP12AGD1",
+    promoNote: "12% off overseas hotels · stays through Jun 30, 2027"
   },
   {
     tag: "EP.02 · SERIES",
@@ -206,9 +253,12 @@ const ITEMS = [
     title: "Schleissheim Palace & the Real Munich Route",
     desc: "The real palace behind The Remarried Empress — S-Bahn S1 from Munich Airport to Oberschleißheim (~25 min, every 20 min), then a 10-min walk. €7 entry, closed Mondays.",
     img: "ep02-schleissheim.jpg",
-    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    yt: "https://www.youtube.com/shorts/r60C9oqYWCA",
     book: "https://3ha.in/r/1173566",
-    promo: "LP12AGD1", promoNote: "Agoda code · 12% off overseas hotels · stays through Jun 30, 2027"
+    bookLabel: "Book Stay on Agoda",
+    stay: "Hotel Bayer's, Munich (호텔 바예르) · Agoda 8.8",
+    promo: "LP12AGD1",
+    promoNote: "12% off overseas hotels · stays through Jun 30, 2027"
   },
   {
     tag: "EP.01 · SERIES",
@@ -217,67 +267,166 @@ const ITEMS = [
     title: "Fukuoka & Nokonoshima Island 4N5D Route",
     desc: "Exact ferry piers, strawberry farm stops, and boutique stays near Hakata & Karatsu featured in the new series.",
     img: "kdrama-fukuoka.jpg",
-    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    yt: "https://www.youtube.com/shorts/FPYgHsEmpCM",
     book: "https://3ha.in/r/1173651",
-    promo: "LP12AGD1", promoNote: "Agoda code · 12% off overseas hotels · stays through Jun 30, 2027"
-  },
-  {
-    tag: "EP.27 · K-DRAMA",
-    cat: "stay",
-    sub: "Crash Landing on You · Switzerland",
-    title: "La Réserve Eden au Lac Zurich",
-    desc: "Lakeside 5-star boutique stay in Zurich with panoramic views and direct access to filming landmarks.",
-    img: "stay-zurich.jpg",
-    yt: "https://www.youtube.com/@ppe2lm/shorts",
-    book: "https://myrealt.rip/zpk2c8"
+    bookLabel: "Book Stay on Agoda",
+    stay: "Hotel Forza Hakata-Guchi, Fukuoka (호텔 포르자 하카타 스테이션 하카타구치) · Agoda 8.7",
+    promo: "LP12AGD1",
+    promoNote: "12% off overseas hotels · stays through Jun 30, 2027"
   },
   {
     tag: "EP.28 · FILM",
     cat: "movie",
     sub: "About Time · Cornwall, UK",
     title: "Cornwall Coastal Filming Spots Tour",
-    desc: "Walk the exact coastal cliffs and manor gardens from the movie. Day & overnight routes from London.",
+    desc: "Walk the exact coastal cliffs and manor gardens from About Time. A 2-day-1-night Cornwall shuttle tour — a Korean-language guided product.",
     img: "kmovie-europe.jpg",
     yt: "https://www.youtube.com/@ppe2lm/shorts",
-    book: "https://myrealt.rip/zvJ142"
+    book: "https://myrealt.rip/zvJ142",
+    bookLabel: "Check Tour (MyRealTrip)"
   },
   {
     tag: "EP.24 · K-DRAMA",
     cat: "kdrama",
     sub: "Goblin (Guardian) · Quebec City",
     title: "Hôtel Le Bonne Entente & Old Quebec",
-    desc: "Iconic autumn & winter filming spots across Old Quebec paired with a quiet luxury stay.",
+    desc: "Iconic autumn & winter filming spots across Old Quebec. A verified stay link is coming soon.",
     img: "kmovie-europe.jpg",
-    yt: "https://www.youtube.com/@ppe2lm/shorts",
-    book: "https://myrealt.rip/13Dik54"
+    yt: "https://www.youtube.com/@ppe2lm/shorts"
   }
 ];
+
+const STAYS = [
+  {
+    ep: "EP.06", show: "The Glory", city: "Cheongju, Korea",
+    name: "Cheongju Jeonggam Hotel", kr: "청주 정감호텔",
+    area: "Sangdang-gu · 7-min walk to Jungang Park, where the ginkgo tree stands",
+    rating: "Agoda 8.8 · 281 reviews",
+    img: "stay-jeonggam.jpg",
+    link: "https://3ha.in/r/1175963", bookLabel: "Book on Agoda",
+    code: "LPAGDKR10", promoNote: "5% off hotels in Korea · stays through Jun 30, 2027",
+    watch: "https://www.youtube.com/@ppe2lm/shorts", watchLabel: "Watch EP.06"
+  },
+  {
+    ep: "EP.05", show: "Squid Game", city: "Seoul, Korea",
+    name: "Nine Tree by Parnas Seoul Insadong", kr: "나인트리 바이 파르나스 서울 인사동",
+    area: "Jongno-gu, Insadong · 12-min walk to Tapgol Park",
+    rating: "Agoda 8.9 · 26,068 reviews",
+    img: "stay-nine-tree.jpg",
+    link: "https://3ha.in/r/1173545", bookLabel: "Book on Agoda",
+    code: "LPAGDKR10", promoNote: "5% off hotels in Korea · stays through Jun 30, 2027",
+    watch: "https://www.youtube.com/shorts/EgYUDYbcBGk", watchLabel: "Watch EP.05"
+  },
+  {
+    ep: "EP.04", show: "Parasite", city: "Seoul, Korea",
+    name: "Shilla Stay Seodaemun Seoul Station", kr: "신라스테이 서대문",
+    area: "Seodaemun-gu · one subway stop to Chungjeongno, for the Bukahyeon-dong stairs",
+    rating: "Agoda 8.5 · 15,627 reviews",
+    img: "stay-shilla-seodaemun.jpg",
+    link: "https://3ha.in/r/1173554", bookLabel: "Book on Agoda",
+    code: "LPAGDKR10", promoNote: "5% off hotels in Korea · stays through Jun 30, 2027",
+    watch: "https://www.youtube.com/shorts/huiS07EDyjE", watchLabel: "Watch EP.04"
+  },
+  {
+    ep: "EP.03", show: "Can This Love Be Translated?", city: "Rome, Italy",
+    name: "Gioberti Hotel", kr: "지오베르티 호텔",
+    area: "Via Gioberti 20 · 2-min walk to Roma Termini, the gateway to Civita di Bagnoregio",
+    rating: "Agoda 8.2 · 1,611 reviews",
+    img: "stay-gioberti.jpg",
+    link: "https://3ha.in/r/1173562", bookLabel: "Book on Agoda",
+    code: "LP12AGD1", promoNote: "12% off overseas hotels · stays through Jun 30, 2027",
+    watch: "https://www.youtube.com/shorts/OdfznmcotdA", watchLabel: "Watch EP.03"
+  },
+  {
+    ep: "EP.02", show: "The Remarried Empress", city: "Munich, Germany",
+    name: "Hotel Bayer's, Munich", kr: "호텔 바예르 뮌헨",
+    area: "Bayerstraße 13 · 200 m from Munich Hbf, where the S1 leaves for Schleissheim Palace",
+    rating: "Agoda 8.8 · 1,215 reviews",
+    img: "stay-bayers.jpg",
+    link: "https://3ha.in/r/1173566", bookLabel: "Book on Agoda",
+    code: "LP12AGD1", promoNote: "12% off overseas hotels · stays through Jun 30, 2027",
+    watch: "https://www.youtube.com/shorts/r60C9oqYWCA", watchLabel: "Watch EP.02"
+  },
+  {
+    ep: "EP.01", show: "Merry Berry Love", city: "Fukuoka, Japan",
+    name: "Hotel Forza Hakata-Guchi", kr: "호텔 포르자 하카타 스테이션 하카타구치",
+    area: "Hakata-ku · 3-min walk to JR Hakata Station, the start of the Nokonoshima ferry route",
+    rating: "Agoda 8.7 · 14,817 reviews",
+    img: "stay-forza.jpg",
+    link: "https://3ha.in/r/1173651", bookLabel: "Book on Agoda",
+    code: "LP12AGD1", promoNote: "12% off overseas hotels · stays through Jun 30, 2027",
+    watch: "https://www.youtube.com/shorts/FPYgHsEmpCM", watchLabel: "Watch EP.01"
+  },
+  {
+    ep: "EP.27", show: "Crash Landing on You", city: "Zürich, Switzerland",
+    name: "La Réserve Eden au Lac Zurich", kr: "라 레저브 에덴 오 락 취리히",
+    area: "Utoquai 45 · lakeside, a short walk from the Old Town",
+    rating: "",
+    img: "stay-zurich.jpg",
+    link: "https://myrealt.rip/zpk2c8", bookLabel: "Check Stay (MyRealTrip)",
+    code: "LP12AGD1", promoNote: "12% off overseas hotels on Agoda · stays through Jun 30, 2027 · this button opens MyRealTrip (Korean booking site)",
+    watch: "https://www.youtube.com/@ppe2lm/shorts", watchLabel: "Watch EP.27"
+  }
+];
+
 let cat = "all";
 const grid = document.getElementById("grid");
 const q = document.getElementById("q");
-function render() {
-  const term = q.value.trim().toLowerCase();
-  const list = ITEMS.filter(i => {
-    if (cat !== "all" && i.cat !== cat) return false;
-    if (!term) return true;
-    return `${i.tag} ${i.sub} ${i.title} ${i.desc}`.toLowerCase().includes(term);
-  });
-  grid.innerHTML = list.map(i => `
+
+function spotCard(i) {
+  return `
     <article class="card">
-      <div class="thumb"><img src="${i.img}" alt="${i.title}"><span class="spot-tag">${i.tag}</span></div>
+      <div class="thumb"><img src="${i.img}" alt="${i.title}" loading="lazy"><span class="spot-tag">${i.tag}</span></div>
       <div class="body">
         <div class="sub">${i.sub}</div>
         <h3 class="title">${i.title}</h3>
         <p class="desc">${i.desc}</p>
+        ${i.stay ? `<div class="stay-line">🏨 Stay nearby: <b>${i.stay}</b></div>` : ""}
         <div class="actions">
           <a class="btn btn-ghost" href="${i.yt}" target="_blank" rel="noopener noreferrer">Watch Short</a>
-          ${i.book ? `<a class="btn btn-accent" href="${i.book}" target="_blank" rel="noopener noreferrer">Check Stay / Tour</a>` : ""}
+          ${i.book ? `<a class="btn btn-accent" href="${i.book}" target="_blank" rel="noopener noreferrer">${i.bookLabel || "Check Stay / Tour"}</a>` : ""}
         </div>
-        ${i.promo ? `<div class="promo">🏷️ Agoda promo code <b>${i.promo}</b> — ${i.promoNote.replace(/^Agoda code · /, '')}</div>` : ""}
+        ${i.promo ? `<div class="promo">🏷️ Agoda promo code <b>${i.promo}</b> — ${i.promoNote}</div>` : ""}
       </div>
     </article>
-  `).join("");
+  `;
 }
+
+function stayCard(s) {
+  return `
+    <article class="card">
+      <div class="thumb"><img src="${s.img}" alt="${s.name}" loading="lazy"><span class="spot-tag">${s.ep} · STAY</span>${s.code ? `<span class="code-badge">🏷️ ${s.code}</span>` : ""}</div>
+      <div class="body">
+        <div class="sub">${s.city} · near ${s.show} filming spots</div>
+        <h3 class="title">${s.name}</h3>
+        <div class="kr">${s.kr}</div>
+        <p class="desc">${s.area}</p>
+        ${s.rating ? `<div class="meta">⭐ ${s.rating}</div>` : ""}
+        <div class="actions">
+          <a class="btn btn-accent" href="${s.link}" target="_blank" rel="noopener noreferrer">${s.bookLabel || "Book on Agoda"}</a>
+          <a class="btn btn-ghost" href="${s.watch}" target="_blank" rel="noopener noreferrer">${s.watchLabel}</a>
+        </div>
+        ${s.code ? `<div class="promo">🏷️ Agoda promo code <b>${s.code}</b> — ${s.promoNote}</div>` : ""}
+      </div>
+    </article>
+  `;
+}
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  if (cat === "stay") {
+    const list = STAYS.filter(s => !term || `${s.ep} ${s.show} ${s.city} ${s.name} ${s.kr} ${s.area} ${s.rating} ${s.code}`.toLowerCase().includes(term));
+    grid.innerHTML = list.length ? list.map(stayCard).join("") : `<div class="empty">No stays match “${q.value.trim()}”.</div>`;
+    return;
+  }
+  const list = SPOTS.filter(i => {
+    if (cat !== "all" && i.cat !== cat) return false;
+    if (!term) return true;
+    return `${i.tag} ${i.sub} ${i.title} ${i.desc} ${i.stay || ""} ${i.promo || ""}`.toLowerCase().includes(term);
+  });
+  grid.innerHTML = list.length ? list.map(spotCard).join("") : `<div class="empty">No spots match “${q.value.trim()}”.</div>`;
+}
+
 document.getElementById("tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
   document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
