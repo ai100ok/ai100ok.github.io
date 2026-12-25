@@ -223,6 +223,18 @@
     object-fit: cover;
     display: block;
   }
+  .thumb .inset {
+    position: absolute;
+    top: 44px;
+    right: 12px;
+    width: 30%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid rgba(242, 179, 61, 0.9);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    background: #101927;
+  }
   .spot-no {
     position: absolute;
     top: 12px;
@@ -452,7 +464,8 @@ const SPOTS = [
     sub: "《메리 베리 러브》 · 일본 후쿠오카",
     title: "그랜드 하얏트 후쿠오카 (Grand Hyatt Fukuoka)",
     desc: "하카타역과 캐널시티 사이 도심 한가운데의 5성 호텔. 수영장·스파·피트니스를 갖추고 평점 4.6(리뷰 1,016개). 1박 536,380원·4박 2,710,710원(2026-12-17 마이리얼트립 조회, 성인 2명·1실·세금 포함).",
-    img: "spot-fukuoka-hyatt.jpg",
+    img: "spot-nokonoshima.jpg",
+    inset: "inset-f16-1.jpg",
     blogUrl: "https://blog.naver.com/gusdns/224520273924",
     bookUrl: "https://myrealt.rip/1LLu7dd",
     bookLabel: "객실 요금 확인"
@@ -464,7 +477,8 @@ const SPOTS = [
     sub: "《메리 베리 러브》 · 일본 후쿠오카",
     title: "니시테츠 그랜드 호텔 (Nishitetsu Grand Hotel)",
     desc: "하카타역 바로 앞 4성 호텔. 평점 4.6(리뷰 2,218개)으로 후쿠오카 인기 숙소 2위. 1박 226,150원·4박 1,103,572원(2026-12-17 마이리얼트립 조회, 성인 2명·1실·세금 포함).",
-    img: "spot-fukuoka-nishitetsu.jpg",
+    img: "spot-nokonoshima.jpg",
+    inset: "inset-f16-2.jpg",
     blogUrl: "https://blog.naver.com/gusdns/224520273924",
     bookUrl: "https://myrealt.rip/1LLuG75",
     bookLabel: "객실 요금 확인"
@@ -476,7 +490,8 @@ const SPOTS = [
     sub: "《메리 베리 러브》 · 일본 후쿠오카",
     title: "골든 게스트하우스 하카타 (Golden Guesthouse Hakata)",
     desc: "하카타 쪽 한인민박. 평점 4.7(리뷰 10개)에 우수판매자 표시, 혼행·예산 절약에 추천. 1박 55,305원·4박 243,342원(2026-12-17 마이리얼트립 조회, 성인 2명·1실·세금 포함).",
-    img: "spot-fukuoka-golden.jpg",
+    img: "spot-nokonoshima.jpg",
+    inset: "inset-f16-3.jpg",
     blogUrl: "https://blog.naver.com/gusdns/224520273924",
     bookUrl: "https://myrealt.rip/1LLuM36",
     bookLabel: "객실 요금 확인"
@@ -711,6 +726,7 @@ const SPOTS = [
     title: "킴튼 블리스우드 호텔 & 스파 (Kimpton Blythswood Square)",
     desc: "조지아 시대 타운하우스를 개조한 글래스고의 5성급 호텔. 스파·수영장과 레스토랑·바를 갖추고 센트럴역까지 도보 10분 안쪽입니다.",
     img: "spot-glasgow.jpg",
+    inset: "inset-f15-1.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKpmac",
     bookLabel: "객실 요금 확인"
@@ -724,6 +740,7 @@ const SPOTS = [
     title: "시티즌엠 글래스고 (citizenM Glasgow)",
     desc: "렌프루 스트리트의 디자인 호텔. 부캐넌 버스터미널 도보 5분, 센트럴역 640m로 하이랜드 투어 출발점과 가깝습니다. 1박 £48~92.",
     img: "spot-glasgow.jpg",
+    inset: "inset-f15-2.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKqRa2",
     bookLabel: "객실 요금 확인"
@@ -737,6 +754,7 @@ const SPOTS = [
     title: "더 Z 호텔 글래스고 (The Z Hotel Glasgow)",
     desc: "조지 스퀘어 도보 1분, 퀸 스트리트역 180m. 창문 없는 객실이 저렴하고 매일 오후 5시 와인·치즈가 무료. 아고다 8.9점(리뷰 1,013건).",
     img: "spot-glasgow.jpg",
+    inset: "inset-f15-3.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKqW51",
     bookLabel: "객실 요금 확인"
@@ -750,6 +768,7 @@ const SPOTS = [
     title: "[글래스고] 스털링 성 + 로크 로몬드 호수 크루즈",
     desc: "스털링 성 입장권과 로크 로몬드 호수 크루즈, 전용 차량·운전기사 겸 가이드가 포함된 하이랜드 당일 투어. 마이리얼트립 평점 4.8(후기 221개).",
     img: "spot-glasgow.jpg",
+    inset: "inset-f15-4.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKqa1d",
     bookLabel: "투어 상세 보기"
@@ -763,6 +782,7 @@ const SPOTS = [
     title: "[글래스고] 스코틀랜드 명소 3곳 투어",
     desc: "로몬드 호수·트로삭스 국립공원·스털링 성을 하루에 도는 글래스고 출발 당일 투어. 마이리얼트립 평점 4.7(후기 300개).",
     img: "spot-glasgow.jpg",
+    inset: "inset-f15-5.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKqe23",
     bookLabel: "투어 상세 보기"
@@ -776,6 +796,7 @@ const SPOTS = [
     title: "도고 온센 후나야 (Dogo Onsen Funaya)",
     desc: "도고온천 본연의 온천수를 쓰는 390년 전통 료칸. 도고온천역 도보 5분, 총 58실. 객실만 30~40만 원대·가이세키 포함 50~60만 원대(2인 1박).",
     img: "spot-matsuyama.jpg",
+    inset: "inset-f14-1.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKpB6f",
     bookLabel: "객실 요금 확인"
@@ -789,6 +810,7 @@ const SPOTS = [
     title: "도미 인 마쓰야마 내추럴 핫 스프링 (Dormy Inn Matsuyama)",
     desc: "오카이도 상점가 안쪽, 공항 리무진 정류장 도보 3분. 13층 천연온천 대욕장과 노천탕, 무료 요나키소바·아이스크림이 있습니다. 1박 12~19만 원대.",
     img: "spot-matsuyama.jpg",
+    inset: "inset-f14-2.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKpP17",
     bookLabel: "객실 요금 확인"
@@ -802,6 +824,7 @@ const SPOTS = [
     title: "다이와 로이넷 호텔 마쓰야마 (Daiwa Roynet Hotel Matsuyama)",
     desc: "오카이도 상점가 근처 비즈니스 호텔. 객실 21~30㎡로 넓어 캐리어 두 개를 펴도 여유롭고 아고다 8.9점(위치 9.3점). 1박 9~13만 원대.",
     img: "spot-matsuyama.jpg",
+    inset: "inset-f14-3.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKpf04",
     bookLabel: "객실 요금 확인"
@@ -815,6 +838,7 @@ const SPOTS = [
     title: "페어몬트 샤토 휘슬러 (Fairmont Chateau Whistler)",
     desc: "블랙콤산 바로 아래 5성급 리조트. 519실과 60피트 온수 랩 풀, 야외 온수풀, 월풀 4개를 갖춰 스키를 타지 않아도 호캉스로 좋습니다.",
     img: "spot-whistler.jpg",
+    inset: "inset-f13-1.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKnp47",
     bookLabel: "객실 요금 확인"
@@ -828,6 +852,7 @@ const SPOTS = [
     title: "아아바 휘슬러 호텔 (Aava Whistler Hotel)",
     desc: "4005 Whistler Way의 3.5성급 부티크 호텔. 빌리지와 곤돌라까지 도보 약 10분, 야외 온수풀·자쿠지·사우나를 갖춰 가격과 위치 균형이 좋습니다.",
     img: "spot-whistler.jpg",
+    inset: "inset-f13-2.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKo08f",
     bookLabel: "객실 요금 확인"
@@ -841,6 +866,7 @@ const SPOTS = [
     title: "판게아 포드 호텔 (Pangea Pod Hotel)",
     desc: "빌리지 스트롤 한복판 4333 Sunrise Alley의 캡슐형 호텔. 곤돌라 도보 약 200m, 18세 이상 성인 전용. 1인 포드 8만~10만 원대.",
     img: "spot-whistler.jpg",
+    inset: "inset-f13-3.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKoC74",
     bookLabel: "객실 요금 확인"
@@ -854,6 +880,7 @@ const SPOTS = [
     title: "휘슬러 올인원 곤돌라 & 빌리지 투어",
     desc: "밴쿠버 다운타운 호텔 픽업, 한국어·영어 가이드, 최대 9인 소규모. 피크 투 피크 곤돌라(선택)·휘슬러 빌리지·밸리 트레일을 약 11시간에 도는 상품입니다.",
     img: "spot-whistler.jpg",
+    inset: "inset-f13-4.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKoM3a",
     bookLabel: "투어 상세 보기"
@@ -867,6 +894,7 @@ const SPOTS = [
     title: "블루버드여행사 휘슬러 완전정복 당일투어",
     desc: "30년 전통 캐나다 최대 한인여행사의 한국어 가이드 투어. 샤논 폭포와 휘슬러 빌리지 자유 관광, 약 10시간. 피크 투 피크 곤돌라는 선택 관광입니다.",
     img: "spot-whistler.jpg",
+    inset: "inset-f13-5.jpg",
     blogUrl: "https://blog.naver.com/gusdns",
     bookUrl: "https://myrealt.rip/1LKop96",
     bookLabel: "투어 상세 보기"
@@ -1064,6 +1092,7 @@ function render() {
     <article class="card" id="card-${s.no}">
       <div class="thumb">
         <img src="${s.img}" alt="${s.title}">
+        ${s.inset ? `<img class="inset" src="${s.inset}" alt="${s.title} 숙소 사진">` : ''}
         <span class="spot-no">${s.no}</span>
         ${s.oldNo ? '<span class="spot-old">구 ' + s.oldNo + '</span>' : ''}
         <span class="spot-cat">${s.catLabel}</span>
