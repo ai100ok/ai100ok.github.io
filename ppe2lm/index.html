@@ -125,6 +125,8 @@
   .desc { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; flex: 1; }
   .stay-line { font-size: 12.5px; color: var(--muted); margin: -4px 0 12px; }
   .stay-line b { color: var(--ink); font-weight: 600; }
+  .credit { font-size: 10.5px; color: var(--muted); opacity: .75; margin-top: 8px; }
+  .credit a { text-decoration: underline; }
   .meta { font-size: 12px; color: var(--accent); font-weight: 600; margin: -6px 0 12px; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .promo { margin-top: 9px; font-size: 12px; line-height: 1.5; color: var(--muted); }
@@ -280,7 +282,7 @@ const SPOTS = [
     sub: "About Time · Cornwall, UK",
     title: "Cornwall Coastal Filming Spots Tour",
     desc: "Walk the exact coastal cliffs and manor gardens from About Time. A 2-day-1-night Cornwall shuttle tour — a Korean-language guided product.",
-    img: "kmovie-europe.jpg",
+    img: "ep28-cornwall.jpg",
     yt: "https://www.youtube.com/@ppe2lm/shorts",
     book: "https://myrealt.rip/zvJ142",
     bookLabel: "Check Tour (MyRealTrip)"
@@ -291,8 +293,9 @@ const SPOTS = [
     sub: "Goblin (Guardian) · Quebec City",
     title: "Hôtel Le Bonne Entente & Old Quebec",
     desc: "Iconic autumn & winter filming spots across Old Quebec. A verified stay link is coming soon.",
-    img: "kmovie-europe.jpg",
-    yt: "https://www.youtube.com/@ppe2lm/shorts"
+    img: "ep24-quebec.jpg",
+    yt: "https://www.youtube.com/@ppe2lm/shorts",
+    credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Le_tourisme_dans_le_vieux_Qu%C3%A9bec.jpg" target="_blank" rel="noopener noreferrer">Xavier Fournier-Blais</a> · CC BY-SA 4.0'
   }
 ];
 
@@ -387,6 +390,7 @@ function spotCard(i) {
           ${i.book ? `<a class="btn btn-accent" href="${i.book}" target="_blank" rel="noopener noreferrer">${i.bookLabel || "Check Stay / Tour"}</a>` : ""}
         </div>
         ${i.promo ? `<div class="promo">🏷️ Agoda promo code <b>${i.promo}</b> — ${i.promoNote}</div>` : ""}
+        ${i.credit ? `<div class="credit">${i.credit}</div>` : ""}
       </div>
     </article>
   `;
