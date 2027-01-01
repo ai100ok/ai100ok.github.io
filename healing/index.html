@@ -319,30 +319,42 @@
     border-radius: 999px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
   }
+  /* 숙소 사진(인셋)을 카드 오른쪽 절반으로 키워 — 팔 상품인 숙소가 크게 보이게 (2027-01-02 현우님 지시) */
+  .thumb.has-inset .photo {
+    width: 55%;
+  }
   .inset-wrap {
     position: absolute;
-    right: 10px;
-    bottom: 10px;
-    width: 86px;
-    border-radius: 10px;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 45%;
+    border-radius: 0;
     overflow: hidden;
-    border: 2px solid rgba(242, 179, 61, 0.95);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+    border: 0;
+    border-left: 2px solid rgba(242, 179, 61, 0.95);
+    box-shadow: -6px 0 18px rgba(0, 0, 0, 0.45);
     background: #101927;
   }
   .inset-wrap img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
+    aspect-ratio: auto;
     object-fit: cover;
   }
   .inset-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: block;
-    font-size: 9.5px;
-    line-height: 1.5;
+    font-size: 10.5px;
+    line-height: 1.7;
     text-align: center;
     color: #0F1724;
     background: var(--gold);
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: .02em;
   }
   .card-body {
     padding: 13px 14px 14px;
@@ -1624,7 +1636,7 @@ function cardHTML(s) {
     : "";
   return `
     <article class="card" id="card-${esc(s.no)}">
-      <div class="thumb">
+      <div class="thumb${s.inset ? " has-inset" : ""}">
         <img class="photo" src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy">
         <span class="no-badge">${esc(s.no)}</span>
         ${s.oldNo ? `<span class="old-badge">구 ${esc(s.oldNo)}</span>` : ""}
