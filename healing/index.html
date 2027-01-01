@@ -28,7 +28,8 @@
   html, body {
     margin: 0;
     padding: 0;
-    background: var(--bg);
+    background: radial-gradient(1100px 460px at 50% -100px, rgba(242, 179, 61, 0.08), rgba(15, 23, 36, 0) 70%), var(--bg);
+    background-repeat: no-repeat;
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     line-height: 1.6;
@@ -126,7 +127,9 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: var(--bg);
+    background: rgba(15, 23, 36, 0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     padding: 10px 0 12px;
     margin-bottom: 14px;
     border-bottom: 1px solid var(--line);
@@ -219,8 +222,9 @@
   }
   .section-head h2 {
     margin: 0;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
   .count-note {
     font-size: 12.5px;
@@ -269,6 +273,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.45s ease;
   }
   .no-badge {
     position: absolute;
@@ -277,11 +282,11 @@
     background: rgba(15, 23, 36, 0.9);
     border: 1px solid var(--gold);
     color: var(--gold);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: 0.02em;
     line-height: 1.4;
-    padding: 2px 11px;
+    padding: 3px 12px;
     border-radius: 999px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
   }
@@ -341,7 +346,10 @@
     height: 100%;
     aspect-ratio: auto;
     object-fit: cover;
+    transition: transform 0.45s ease;
   }
+  .card:hover .thumb .photo,
+  .card:hover .inset-wrap img { transform: scale(1.045); }
   .inset-cap {
     position: absolute;
     left: 0;
@@ -362,11 +370,30 @@
     flex-direction: column;
     flex: 1;
   }
+  .card-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .cat-chip {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid rgba(242, 179, 61, 0.4);
+    border-radius: 999px;
+    padding: 1px 8px;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+  }
   .card-sub {
     font-size: 12px;
     color: var(--gold);
     font-weight: 600;
-    margin-bottom: 3px;
+    margin: 0;
     word-break: keep-all;
   }
   .card-title {
@@ -1640,12 +1667,11 @@ function cardHTML(s) {
         <img class="photo" src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy">
         <span class="no-badge">${esc(s.no)}</span>
         ${s.oldNo ? `<span class="old-badge">구 ${esc(s.oldNo)}</span>` : ""}
-        <span class="cat-badge">${esc(s.catLabel)}</span>
         ${isRecent(s) ? `<span class="recent-badge">⭐ 최근 릴스</span>` : ""}
         ${s.inset ? `<span class="inset-wrap"><img src="${esc(s.inset)}" alt="${esc(s.title)} 숙소 사진" loading="lazy"><span class="inset-cap">숙소 사진</span></span>` : ""}
       </div>
       <div class="card-body">
-        <div class="card-sub">${esc(sub)}</div>
+        <div class="card-top"><span class="cat-chip">${esc(s.catLabel)}</span><span class="card-sub">${esc(sub)}</span></div>
         <h3 class="card-title">${esc(s.title)}</h3>
         <p class="card-desc">${esc(s.desc)}</p>
         <div class="cta-row">${mainBtn}${subBtn}</div>
