@@ -324,24 +324,23 @@
     border-radius: 999px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
   }
-  /* 숙소 사진(인셋)을 카드 오른쪽 절반으로 키워 — 팔 상품인 숙소가 크게 보이게 (2027-01-02 현우님 지시) */
-  .thumb.has-inset .photo {
-    width: 55%;
-  }
+  /* 숙소 사진(인셋) — 3:4 세로 프레임으로 릴스 장면 위에 얹어 확연히 구분 (2027-01-02 현우님 지시) */
   .inset-wrap {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 45%;
-    border-radius: 0;
+    top: 6px;
+    right: 6px;
+    height: calc(100% - 12px);
+    width: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
     overflow: hidden;
-    border: 0;
-    border-left: 2px solid rgba(242, 179, 61, 0.95);
-    box-shadow: -6px 0 18px rgba(0, 0, 0, 0.45);
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 0 0 2px rgba(15, 23, 36, 0.92), -8px 6px 20px rgba(0, 0, 0, 0.55);
     background: #101927;
   }
   .inset-wrap img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     aspect-ratio: auto;
@@ -352,17 +351,19 @@
   .card:hover .inset-wrap img { transform: scale(1.045); }
   .inset-cap {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: block;
-    font-size: 10.5px;
-    line-height: 1.7;
+    left: 6px;
+    bottom: 6px;
+    display: inline-block;
+    font-size: 10px;
+    line-height: 1.6;
+    padding: 1px 7px;
+    border-radius: 6px;
     text-align: center;
     color: #0F1724;
     background: var(--gold);
     font-weight: 800;
     letter-spacing: .02em;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
   }
   .card-body {
     padding: 13px 14px 14px;
@@ -379,16 +380,32 @@
   }
   .cat-chip {
     flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 10.5px;
     font-weight: 800;
-    color: var(--gold);
-    background: var(--gold-soft);
-    border: 1px solid rgba(242, 179, 61, 0.4);
+    color: #CBD5E1;
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(148, 163, 184, 0.45);
     border-radius: 999px;
     padding: 1px 8px;
     line-height: 1.7;
     letter-spacing: 0.01em;
   }
+  .cat-chip::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .cat-chip.cat-lux { color: #FFD166; background: rgba(242, 179, 61, 0.16); border-color: rgba(242, 179, 61, 0.65); }
+  .cat-chip.cat-prem { color: #C4B5FD; background: rgba(139, 92, 246, 0.18); border-color: rgba(167, 139, 250, 0.6); }
+  .cat-chip.cat-value { color: #6EE7B7; background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.55); }
+  .cat-chip.cat-savings { color: #93C5FD; background: rgba(59, 130, 246, 0.16); border-color: rgba(96, 165, 250, 0.55); }
+  .cat-chip.cat-leisure { color: #5EEAD4; background: rgba(20, 184, 166, 0.16); border-color: rgba(45, 212, 191, 0.55); }
+  .cat-chip.cat-tour { color: #FDA4AF; background: rgba(244, 63, 94, 0.16); border-color: rgba(251, 113, 133, 0.55); }
   .card-sub {
     font-size: 12px;
     color: var(--gold);
@@ -1653,6 +1670,17 @@ function ctaText(s) {
   return (b || "최저가·예약 확인") + " →";
 }
 
+function tierOf(label) {
+  const t = label || "";
+  if (/럭셔리/.test(t)) return "lux";
+  if (/프리미엄|인피니티|오션스파/.test(t)) return "prem";
+  if (/가성비/.test(t)) return "value";
+  if (/실속/.test(t)) return "savings";
+  if (/투어|여정|촬영지/.test(t)) return "tour";
+  if (/온천|골프|리조트/.test(t)) return "leisure";
+  return "stay";
+}
+
 function titleHTML(t) {
   return esc(t).replace(/\s*\(([^()]+)\)\s*$/, ' <span class="title-en">($1)</span>');
 }
@@ -1673,16 +1701,16 @@ function cardHTML(s) {
     ? `<a class="cta-sub" href="${esc(s.blogUrl)}" target="_blank" rel="noopener noreferrer">코스·후기 보기</a>`
     : "";
   return `
-    <article class="card" id="card-${esc(s.no)}">
+    <article class="card cat-${tierOf(s.catLabel)}" id="card-${esc(s.no)}">
       <div class="thumb${s.inset ? " has-inset" : ""}">
         <img class="photo" src="${esc(s.img)}" alt="${esc(s.title)}" loading="lazy">
         <span class="no-badge">${esc(s.no)}</span>
         ${s.oldNo ? `<span class="old-badge">구 ${esc(s.oldNo)}</span>` : ""}
         ${isRecent(s) ? `<span class="recent-badge">⭐ 최근 릴스</span>` : ""}
-        ${s.inset ? `<span class="inset-wrap"><img src="${esc(s.inset)}" alt="${esc(s.title)} 숙소 사진" loading="lazy"><span class="inset-cap">숙소 사진</span></span>` : ""}
+        ${s.inset ? `<span class="inset-wrap"><img src="${esc(s.inset)}" alt="${esc(s.title)} 숙소 사진" loading="lazy"><span class="inset-cap">🏨 숙소 사진</span></span>` : ""}
       </div>
       <div class="card-body">
-        <div class="card-top"><span class="cat-chip">${esc(s.catLabel)}</span><span class="card-sub">${esc(sub)}</span></div>
+        <div class="card-top"><span class="cat-chip cat-${tierOf(s.catLabel)}">${esc(s.catLabel)}</span><span class="card-sub">${esc(sub)}</span></div>
         <h3 class="card-title">${titleHTML(s.title)}</h3>
         <p class="card-desc">${esc(s.desc)}</p>
         <div class="cta-row">${mainBtn}${subBtn}</div>
